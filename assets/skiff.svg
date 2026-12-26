@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1100" height="342" viewBox="0 0 550 171">
+<defs>
+  <linearGradient id="wood" x2="0" y2="1">
+    <stop stop-color="#804731"/><stop offset=".23" stop-color="#452325"/><stop offset=".37" stop-color="#1c141b"/><stop offset="1" stop-color="#050d1a"/>
+  </linearGradient>
+  <linearGradient id="roof" x2=".04" y2="1">
+    <stop stop-color="#607184"/><stop offset=".16" stop-color="#263443"/><stop offset=".58" stop-color="#101928"/><stop offset=".93" stop-color="#070f19"/><stop offset="1" stop-color="#291a1c"/>
+  </linearGradient>
+  <linearGradient id="paper" x2=".02" y2="1">
+    <stop stop-color="#512020"/><stop offset=".27" stop-color="#ad4821"/><stop offset=".52" stop-color="#ffd073"/><stop offset=".9" stop-color="#ff9938"/><stop offset="1" stop-color="#953b1c"/>
+  </linearGradient>
+  <radialGradient id="silk">
+    <stop stop-color="#fffad0"/><stop offset=".5" stop-color="#ffda73"/><stop offset=".8" stop-color="#ff9432"/><stop offset="1" stop-color="#e8471e"/>
+  </radialGradient>
+  <radialGradient id="glow">
+    <stop stop-color="#ffae31" stop-opacity=".85"/><stop offset=".34" stop-color="#ff7824" stop-opacity=".25"/><stop offset="1" stop-color="#ff6824" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="bamboo" width="7" height="20" patternUnits="userSpaceOnUse">
+    <path d="M.5 0v20" stroke="#281616" stroke-width="1" opacity=".48"/>
+  </pattern>
+  <pattern id="panels" width="43" height="78" x="6" y="57" patternUnits="userSpaceOnUse">
+    <path fill="#321617" d="M0 0h5v78H0zM0 40h43v2H0zM0 13h43v2H0zM23 0h1v78h-1z"/>
+    <path d="M6 0v76" stroke="#ffc672" stroke-width="1.5"/>
+  </pattern>
+  <g id="lamp">
+    <path d="M0 -28v15m0 28v13" stroke="#80241c" stroke-width="2"/>
+    <path fill="#501718" d="M-6 -15h12v30H-6z"/>
+    <ellipse rx="12" ry="13" fill="url(#silk)"/>
+    <circle r="48" fill="url(#glow)"/>
+    <ellipse rx="6" ry="10" fill="#fff8ad"/>
+  </g>
+</defs>
+<!-- The scull passes under the stern. -->
+<path d="M354 94L522 164 538 166 548 170H519L353 99Z" fill="#0b101a"/>
+<path d="M353 94L522 164" fill="none" stroke="#8c7461"/>
+<path d="M88 122L100 85 103 84 99 128M408 121l8-32h5l-2 37" fill="#13121b"/>
+<path d="M74 121Q285 138 437 119L486 127Q245 170 25 119Z" fill="#51261a"/>
+<path d="M131 60H374V132H131Z" fill="#1a1118"/>
+<path d="M162 58L361 54V122L162 130Z" fill="url(#paper)"/>
+<path d="M162 58L361 54V122L162 130Z" fill="url(#panels)"/>
+<path fill="#28161b" d="M157 56h7v72h-7zm74 0h9v74h-9zm88-2h7v69h-7zm34 1h16v67h-16z"/>
+<path d="M113 58Q119 15 157 12L345 10Q369 14 392 51L392 65Q264 71 113 69Z" fill="url(#roof)"/>
+<path d="M113 58Q119 15 157 12L345 10Q369 14 392 51L392 65Q264 71 113 69Z" fill="url(#bamboo)"/>
+<path d="M112 68Q142 -37 177 68" fill="#101520" stroke="#423028" stroke-width="5"/>
+<path d="M116 64Q143 -21 174 64" stroke="#be7441" fill="none"/>
+<path d="M154 12Q182 14 189 68M228 11Q254 14 259 67M311 11Q342 16 346 66M344 11Q376 18 387 65" fill="none" stroke="#0c121c" stroke-width="5"/>
+<path d="M110 67L392 64" stroke="#ae622e" stroke-width="2"/>
+<path d="M109 71L393 67" stroke="#26181b" stroke-width="5"/>
+<path d="M124 67v61m262-63v56" stroke="#160f14" stroke-width="6"/>
+<path d="M130 67v60m252-60v52" stroke="#d08745" stroke-width="2"/>
+<path d="M20 109Q100 135 278 131Q440 126 491 110L478 153Q287 182 60 159Q36 143 20 109" fill="url(#wood)"/>
+<path d="M20 107Q101 136 282 130Q441 124 492 109" stroke="#0e0e14" stroke-width="9" fill="none"/>
+<path d="M22 104Q94 135 280 127Q425 123 491 106M29 121Q115 148 278 142Q444 135 483 119" stroke="#ce8343" stroke-width="1.7" fill="none"/>
+<path d="M41 133Q229 174 480 131M55 146Q264 181 479 144" stroke="#593125" fill="none" stroke-width="1.2"/>
+<path d="M16 99L54 113 48 133 23 118Z" fill="#19131b"/>
+<path d="M45 113L44 66Q48 42 66 59L70 67" stroke="#1d1010" stroke-width="4" fill="none"/>
+<use xlink:href="#lamp" x="69" y="83"/>
+<use xlink:href="#lamp" x="140" y="88"/>
+<use xlink:href="#lamp" x="374" y="86"/>
+</svg>
