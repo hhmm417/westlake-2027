@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), modal=$('modal'),tour=$('tour'),bench=$('bench');
-const START=Date.parse('2026-12-31T23:57:27+08:00'),TOTAL=266,ZERO=153;
+const START=Date.parse('2026-12-31T23:57:27+08:00'),TOTAL=239,ZERO=153;
 const stops=[10,21.5,33.5,45.5,57.5,69.5,77,142.7];
 const liveAt=()=> (Date.now()-START)/1000;
 const soloSound=SW.tour(), st=new URL(location.href);
@@ -17,8 +17,6 @@ const mask=i=>done[i]||0;
 const solo=()=>mode!=='duo';
 const tick=()=>performance.now()/1000;
 let catUntil=0;
-let mateBeat=0;
-const mateBeats=[[1.1,'他上船了，在船尾替你提灯。'],[13.5,'他：集贤亭到了。'],[25.5,'他：三潭印月的灯亮了。'],[37.5,'他：断桥起雾了，我来拨。'],[49.5,'他：雷峰塔的灯真好看。'],[61.5,'他：湖山到了，准备靠岸。'],[140.5,'他：一起数。'],[153.5,'他：新年快乐。']];
 const playing=()=>t>=0&&t<TOTAL;
 function note(text,ms=3000){$('notice').textContent=text; clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',ms)}
 function open(id){
@@ -105,7 +103,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hot)wake(
 function complete(i){
   if((mask(i)&1<<role())||t<0)return;
   if(mode==='duo')queue({op:'act',stage:i});
-  else{done[i]=3;note('他那边也亮了 · 两处灯火',2600)}
+  else done[i]=3;
   soloSound.tap('lamp')
 }
 function signal(event){
@@ -132,7 +130,6 @@ function ensureBench(){
 tour.src='tour/index.html';
 function reset(){
   catUntil=0;
-  mateBeat=0;
   held=null;lastBoard=-1;hasSketch=false;done=Array(8).fill(0);t=-1;soloStart=-1;
   ink.set([draft]);silence();silenceTour();silenceMem();balance()
 }
@@ -145,7 +142,7 @@ function startSolo(from=0,preserve=false){
   gesture()
 }
 $('try').onclick=()=>{startSolo()};
-const chapters=[[0,'从头上船'],[13,'集贤亭'],[25,'三潭印月'],[37,'断桥'],[49,'雷峰塔'],[61,'湖山'],[73,'靠岸'],[83,'《我们》'],[140,'一起倒数'],[152,'零点烟花'],[204,'光写 2027'],[219,'手绘烟花'],[246,'红叶落下'],[256.5,'长椅上的猫']];
+  const chapters=[[0,'从头上船'],[13,'集贤亭'],[25,'三潭印月'],[37,'断桥'],[49,'雷峰塔'],[61,'湖山'],[73,'靠岸'],[83,'《我们》'],[140,'一起倒数'],[152,'零点烟花'],[201,'光写 2027'],[208,'手绘烟花'],[219,'红叶落下'],[229,'长椅上的猫']];
 for(const [at,text] of chapters){
   const b=document.createElement('button');b.textContent=text;b.onclick=()=>startSolo(at);$('jumps').append(b)
 }
@@ -212,7 +209,7 @@ async function poll(){
   const action=cmd.shift()||{op:'poll'}, before=tick();
   const controller=new AbortController(),to=setTimeout(()=>controller.abort(),3700);
   try{
-    const req={room,player:user,after,needSketch:!hasSketch||t>216&&t<217,...action};
+    const req={room,player:user,after,needSketch:!hasSketch||t>208&&t<217,...action};
     const response=await fetch('/game',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(req)});
     if(seq!==generation)return;
     if(!response.ok){
@@ -368,17 +365,10 @@ function draw(now){
     opacity('opening',Math.min((t-5.5)*2,(12.5-t)*1.6));
     $('introText').textContent=role()?'你来提灯，照亮沿途的风景。':'你掌舵，他来提灯。走吧，去看烟花。'
   }else opacity('shade',phase===2?Math.max(0,(t-72.35)*1.5):phase===3?Math.max(0,(73.72-t)*1.5):0);
-  $('credits').hidden=t<260||now/1000<catUntil;$('again').hidden=mode==='duo'&&snapshot?.t<TOTAL;
+  $('credits').hidden=t<233||now/1000<catUntil;$('again').hidden=mode==='duo'&&snapshot?.t<TOTAL;
   $('practice').hidden=mode!=='solo'||!playing();
-  const mateOn=(mode==='solo'||mode==='live')&&playing();
-  $('mate').hidden=!mateOn;
-  if(mateOn){
-    $('mateText').textContent=t>=140?'他和你一起数':t>=73?'他就在你旁边':'他也在船上';
-    while(mateBeat<mateBeats.length&&t>=mateBeats[mateBeat][0]){
-      if(t-mateBeats[mateBeat][0]<4)note(mateBeats[mateBeat][1],3000);
-      mateBeat++;
-    }
-  }
+  $('mate').hidden=!((mode==='solo'||mode==='live')&&playing());
+  $('mateText').textContent='他也在船上';
   prompts();
   if(t>=0&&t<73)soloSound.update(t);
   ink.draw(t);syncMusic();syncTourMusic();syncMemMusic();

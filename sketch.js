@@ -93,13 +93,13 @@ window.ink=(()=>{
     });c.restore()
   }
   function draw(t){
-    if(t<220||t>229){if(old>=0){fx.clearRect(0,0,W,H);old=-1}return}
+    if(t<208||t>217){if(old>=0){fx.clearRect(0,0,W,H);old=-1}return}
     if(t===old)return;old=t;
     if(W!==innerWidth||H!==innerHeight){
       W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,2);
       sky.width=W*ratio;sky.height=H*ratio;fx.setTransform(ratio,0,0,ratio,0,0);
     }
-    fx.clearRect(0,0,W,H);sparkle(fx,W,H,t-220,H*.34)
+    fx.clearRect(0,0,W,H);sparkle(fx,W,H,t-208,H*.34)
   }
   async function souvenir(){
     const card=document.createElement('canvas');card.width=960;card.height=1560;
@@ -113,7 +113,7 @@ window.ink=(()=>{
     c.font='148px Ink,serif';c.fillStyle='#fff2d8';c.fillText('游西湖',480,1107);
     c.font='42px Song,serif';c.fillText('2027，我们继续打王者',480,1210);
     c.font='25px Song,serif';c.fillStyle='#e5ceab';c.fillText('集贤亭　 · 　三潭印月　 · 　断桥　 · 　雷峰塔　 · 　湖山',480,1348);
-    c.font='28px Georgia,Song,serif';c.fillText('2026.12.31   23:57:27      —      2027.01.01   00:01:53',480,1443);
+    c.font='28px Georgia,Song,serif';c.fillText('2026.12.31   23:57:27      —      2027.01.01   00:01:26',480,1443);
     return card.toDataURL('image/png');
   }
   set([]);return {drawPad,encode,set,draw,souvenir,clear(){path=[];drawPad()}}
