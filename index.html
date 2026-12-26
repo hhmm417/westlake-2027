@@ -31,6 +31,8 @@
 <canvas id="vista" aria-label="月下西湖，轻触放一盏河灯"></canvas>
 <section id="gate">
   <div class="brand"><svg><use href="#tower"/></svg>杭州<span>·</span>西湖</div>
+  <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <aside id="verse" aria-hidden="true"><p>欲把西湖比西子</p><p>淡妆浓抹总相宜</p><small>苏轼</small></aside>
   <main id="poster">
     <div class="title">
       <div class="eyebrow"><i></i>2027　跨年夜<i></i></div>
@@ -39,6 +41,7 @@
     </div>
     <div class="depart">
       <div id="schedule">12 月 31 日　23:57:27 开船 · 北京时间</div>
+      <div id="until">距 开 船 还 有</div>
       <div id="ticker"><span>00</span> 天 <span>00</span> 时 <span>00</span> 分 <span>00</span> 秒</div>
       <div class="actions">
         <button class="primary" id="try"><svg><use href="#boat"/></svg>双人游玩</button>
@@ -57,9 +60,9 @@
   <iframe title="湖上电影《我们》" id="bench" allow="autoplay"></iframe>
   <div id="shade"></div>
   <section id="prologue">
-    <div id="first">2026 年的最后一个晚上。</div>
-    <div id="sync"><div class="clocks"><div>你<b>23:57:27</b></div><i>⇄</i><div>他<b>23:57:27</b></div></div><p>同一秒。同一片湖。</p></div>
-    <div id="opening"><strong>今晚，一起游西湖。</strong><p id="introText"></p></div>
+    <div id="first"><em>序 幕</em><strong>2026 年的最后一个晚上。</strong><span>西湖上，灯还亮着。</span></div>
+    <div id="sync"><em>两 地 · 同 一 刻</em><div class="clocks"><div>你<b>23:57:27</b></div><i>⇄</i><div>他<b>23:57:27</b></div></div><p>同一秒。同一片湖。</p></div>
+    <div id="opening"><em>今 夜</em><strong>今晚，一起游西湖。</strong><p id="introText"></p></div>
   </section>
   <section id="hold">
     <button id="commit" class="primary"><span></span></button>

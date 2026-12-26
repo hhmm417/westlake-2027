@@ -180,3 +180,31 @@ dialog input{width:100%;padding:10px;border:0;background:#ffffff18;color:white}
 #hold p{white-space:normal}
 #opening strong{font-family:Ink,KaiTi,serif}
 @media(max-width:360px){.brand{font-size:12px}.brand svg{width:32px}#bar{gap:6px}.round{width:35px;height:35px}}
+
+/* ───── 开始界面 · 精修 ───── */
+#frame{position:absolute;inset:clamp(8px,1.6vh,18px) clamp(10px,1.4vw,22px);border:1px solid #d8b56f2e;border-radius:3px;pointer-events:none}
+#frame i{position:absolute;width:clamp(16px,1.8vw,28px);height:clamp(16px,1.8vw,28px);border:0 solid #e2bd7e;opacity:.9}
+#frame i:nth-child(1){left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
+#frame i:nth-child(2){right:-1px;top:-1px;border-right-width:2px;border-top-width:2px}
+#frame i:nth-child(3){left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px}
+#frame i:nth-child(4){right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+#verse{position:absolute;right:26px;top:47%;transform:translateY(-50%);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:clamp(8px,.9vw,16px);font-size:clamp(14px,1.12vw,21px);color:#f1d8a8;letter-spacing:.3em;text-shadow:0 1px 18px #000,0 0 26px #0009;opacity:.66;pointer-events:none;user-select:none}
+#verse p{writing-mode:vertical-rl;line-height:1.8}
+#verse small{writing-mode:vertical-rl;font-size:.44em;letter-spacing:.3em;color:#d6b67e;align-self:flex-end;margin-bottom:.5em;opacity:.85}
+#verse::after{content:"";position:absolute;left:50%;top:4%;bottom:4%;width:1px;background:linear-gradient(transparent,#d8b56f55,transparent)}
+#until{margin:.15em 0 0;font-size:clamp(11px,.88vw,15px);letter-spacing:.36em;text-indent:.36em;color:#caa76c;opacity:.9}
+#ticker{margin-top:.22em}
+.slogan::before,.slogan::after{content:"";display:inline-block;vertical-align:middle;width:clamp(22px,2.2vw,40px);height:1px;margin:0 .95em;background:linear-gradient(90deg,transparent,#d7ad66)}
+.slogan::after{transform:scaleX(-1)}
+h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffcf7d24,transparent 72%);pointer-events:none;filter:blur(6px)}
+#prologue::before,#prologue::after{content:"";position:absolute;left:0;right:0;height:12vh;pointer-events:none}
+#prologue::before{top:0;background:linear-gradient(#000d,transparent)}
+#prologue::after{bottom:0;background:linear-gradient(transparent,#000d)}
+#prologue em{display:block;font-style:normal;font-size:clamp(11px,.95vw,16px);letter-spacing:.5em;text-indent:.5em;color:#d9b77f;margin-bottom:1.05em}
+#prologue em::before,#prologue em::after{content:"";display:inline-block;width:clamp(20px,2.4vw,44px);height:1px;vertical-align:middle;margin:0 .9em;background:linear-gradient(90deg,transparent,#c9a467)}
+#prologue em::after{transform:scaleX(-1)}
+#first strong,#opening strong{font-weight:400}
+#first span{display:block;font-size:.48em;letter-spacing:.16em;color:#cbd7dd;margin-top:1.4em;opacity:.86}
+@media(max-aspect-ratio:11/10){#verse{display:none}}
+@media(max-width:600px){#frame{inset:6px 8px}#until{font-size:11px}#first span{font-size:.5em}}
+@media(orientation:landscape) and (max-height:580px){#verse{display:none}}

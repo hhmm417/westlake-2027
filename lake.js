@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), modal=$('modal'),tour=$('tour'),bench=$('bench');
-const START=Date.parse('2026-12-31T23:57:27+08:00'),TOTAL=239,ZERO=153;
+const START=Date.parse('2026-12-31T23:57:27+08:00'),TOTAL=239,ZERO=153,TAIL_AT=205.5;
 const stops=[10,21.5,33.5,45.5,57.5,69.5,77,142.7];
 const liveAt=()=> (Date.now()-START)/1000;
 const soloSound=SW.tour(), st=new URL(location.href);
@@ -11,6 +11,7 @@ let draft='',held=null,loadMovie=false,healthy=false,wasOffline=false,hasSketch=
 let music,ctx,buffer,volume,startTime,preparing,unavailable=false;
 let tourMusic,tourBuffer,tourStart,tourGain;
 let memMusic,memBuffer,memStart,memGain;
+let tailMusic,tailBuffer,tailGain;
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
 const role=()=>snapshot?.role||0;
 const mask=i=>done[i]||0;
@@ -55,6 +56,8 @@ function prepareMusic(){
     fetch('audio/bgm-tour.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(r=>{tourBuffer=r}).catch(()=>{})
     memGain=ctx.createGain();memGain.gain.value=.45;memGain.connect(ctx.destination);
     fetch('audio/bgm-memoir.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(r=>{memBuffer=r}).catch(()=>{})
+    tailGain=ctx.createGain();tailGain.gain.value=.5;tailGain.connect(ctx.destination);
+    fetch('audio/bgm-tail.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(r=>{tailBuffer=r}).catch(()=>{})
   }catch{unavailable=true}
 }
 function silence(){if(music){music.onended=null;music.stop();music=null}}
@@ -81,6 +84,14 @@ function syncMusic(){
   if(music&&Math.abs((ctx.currentTime-startTime)-off)<.4)return;
   silence();music=ctx.createBufferSource();music.buffer=buffer;music.connect(volume);startTime=ctx.currentTime-off;
   music.onended=()=>{music=null};music.start(0,off)
+}
+function silenceTail(){if(tailMusic){tailMusic.onended=null;try{tailMusic.stop()}catch{};tailMusic=null}}
+function syncTailMusic(){
+  const on=ctx&&tailBuffer&&ctx.state==='running'&&!muted&&hot&&!document.hidden&&t>=TAIL_AT;
+  if(!on){if(tailMusic)silenceTail();return}
+  if(tailMusic)return;
+  tailMusic=ctx.createBufferSource();tailMusic.buffer=tailBuffer;tailMusic.loop=true;tailMusic.connect(tailGain);
+  tailMusic.onended=()=>{tailMusic=null};tailMusic.start(0,0)
 }
 function balance(){
   for(const [snd,active] of [[soloSound,t<73],[movieSound,t>=73]]){
@@ -131,7 +142,7 @@ tour.src='tour/index.html';
 function reset(){
   catUntil=0;
   held=null;lastBoard=-1;hasSketch=false;done=Array(8).fill(0);t=-1;soloStart=-1;
-  ink.set([draft]);silence();silenceTour();silenceMem();balance()
+  ink.set([draft]);silence();silenceTour();silenceMem();silenceTail();balance()
 }
 function startSolo(from=0,preserve=false){
   const active=mode==='live';
@@ -354,7 +365,7 @@ function draw(now){
     const diff=Math.ceil(-liveAt());
     if(diff!==window.lastTicker){
       window.lastTicker=diff;
-      if(diff<=0){$('try').lastChild.textContent='再玩一次';$('schedule').textContent='2027 · 新年快乐';$('ticker').textContent='随时登船，再游一次西湖'}
+      if(diff<=0){$('try').lastChild.textContent='再玩一次';$('schedule').textContent='2027 · 新年快乐';$('ticker').textContent='随时登船，再游一次西湖';$('until').hidden=true}
       else [Math.floor(diff/86400),Math.floor(diff/3600)%24,Math.floor(diff/60)%60,diff%60].forEach((v,i)=>$('ticker').children[i].textContent=String(v).padStart(2,'0'))
     }
   }
@@ -371,7 +382,7 @@ function draw(now){
   $('mateText').textContent='他也在船上';
   prompts();
   if(t>=0&&t<73)soloSound.update(t);
-  ink.draw(t);syncMusic();syncTourMusic();syncMemMusic();
+  ink.draw(t);syncMusic();syncTourMusic();syncMemMusic();syncTailMusic();
   requestAnimationFrame(draw)
 }
 $('home').hidden=true;clockOld=-1;
@@ -390,6 +401,6 @@ if(['127.0.0.1','localhost'].includes(location.hostname)){
   }).catch(()=>{})
 }
 const id=st.searchParams.get('r');if(/^[A-Za-z0-9_-]{12,40}$/.test(id))join(id);
-window.__full={info:()=>({t,mode,role:role(),done,online:snapshot?.online,healthy,zero:ZERO,total:TOTAL,music:!!music,tourMusic:!!tourMusic,memMusic:!!memMusic,errors:bench.contentWindow?.__errs}),startPreview:startSolo};
+window.__full={info:()=>({t,mode,role:role(),done,online:snapshot?.online,healthy,zero:ZERO,total:TOTAL,music:!!music,tourMusic:!!tourMusic,memMusic:!!memMusic,tailMusic:!!tailMusic,errors:bench.contentWindow?.__errs}),startPreview:startSolo};
 requestAnimationFrame(draw);
 })();
