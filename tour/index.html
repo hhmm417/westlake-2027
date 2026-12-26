@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09192b">
+<title>游西湖 · 湖上五站</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/05_集贤亭_白天.jpg" as="image">
+<link rel="preload" href="../assets/brush.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Brush;src:url("../assets/brush.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Song;src:url("../assets/serif.woff2") format("woff2");font-display:swap}
+*{margin:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#09192b;color:#fff6dd;font-family:Song,"Songti SC","SimSun",serif;
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+canvas,.shade{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#lake{pointer-events:auto;cursor:crosshair}
+.shade{background:linear-gradient(to top,rgba(4,13,28,.84),rgba(4,13,28,.54) 18%,transparent 40%),
+  radial-gradient(ellipse 52% 28% at 0 0,rgba(4,14,30,.66),transparent),linear-gradient(to bottom,rgba(6,15,26,.22),transparent 26%)}
+#place{position:fixed;top:calc(env(safe-area-inset-top) + clamp(22px,5vh,58px));left:clamp(23px,5.5vw,98px);display:flex;align-items:center;
+  gap:clamp(10px,1vw,18px);text-shadow:0 2px 12px #0007;pointer-events:none}
+h1{font:normal clamp(46px,5.4vw,91px)/1.08 Brush,"STXingkai","KaiTi",serif;letter-spacing:.04em}
+#stamp{display:grid;place-items:center;color:#fff0cf;background:#ab3327;border:1px solid #ffddbdcf;border-radius:3px 5px 3px 4px;
+  box-shadow:0 0 0 2px #a12a21e3;font-size:clamp(13px,1.14vw,18px);width:1.52em;height:1.78em;transform:rotate(-3deg)}
+.duo{width:36px;height:34px;margin:0 0 1px -2px;overflow:visible;filter:drop-shadow(0 1px 3px #4818009e)}
+.duo .flame{animation:glow 2.7s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffac29)}
+@keyframes glow{0%,100%{opacity:.68}50%{opacity:1;filter:drop-shadow(0 0 10px #ff8500) brightness(1.15)}}
+#place{top:calc(env(safe-area-inset-top) + clamp(24px,4.6vh,54px));gap:clamp(8px,1vw,16px)}
+h1{font-size:clamp(32px,min(10.4vw,7.6vh),85px)}
+.duo{margin-left:0;height:1.85em;width:1.92em}
+#place use{opacity:.46;transition:opacity .7s}
+#place use.lit{opacity:1;filter:drop-shadow(0 0 5px #ffae3d)}
+#words{position:fixed;bottom:calc(env(safe-area-inset-bottom) + max(61px,8.1vh));width:100%;padding:0 8px;text-align:center;
+  font-size:clamp(16px,min(4.6vw,3.2vh),30px);letter-spacing:.07em;line-height:1.5;text-shadow:0 2px 12px #030d1b,0 1px 4px #030d1b;pointer-events:none}
+#note,#hint{color:#ffe0a4;letter-spacing:.17em;font-size:clamp(12px,min(3.32vw,1.8vh),16px)}
+#note{display:flex;justify-content:center;align-items:center;gap:.8em;margin-bottom:.4em}
+#note::before,#note::after{content:'';width:2.5em;height:1px;background:linear-gradient(90deg,transparent,#efc68a)}
+#note::after{transform:scaleX(-1)}
+#hint{margin-top:.45em;min-height:1.5em;color:#f6e5c8;opacity:.87;letter-spacing:.08em}
+#words.solved #note{color:#ffcf75}
+#words.solved #line{animation:reveal .83s ease-out both}
+@keyframes reveal{0%{opacity:0;transform:translateY(.45em)}100%{opacity:1;transform:translateY(0)}}
+#route{position:absolute;bottom:-15px;left:50%;display:flex;transform:translateX(-50%);gap:16px}
+#route i{display:block;position:relative;width:5px;height:5px;border:1px solid #edd2a48f;transform:rotate(45deg)}
+#route i.on{background:#fff9d3;box-shadow:0 0 8px #ffb447;border-color:#ffe3a9}
+#route i.done{background:#edb269;border-color:#fcd495}
+#route i:not(:last-child)::after{content:'';position:absolute;top:-6px;left:3px;width:10px;height:1px;transform:rotate(-45deg);background:#edd2a448}
+/* 每站完成时那一句夸奖 */
+#praise{position:fixed;left:50%;top:29%;z-index:9;width:min(94vw,880px);text-align:center;pointer-events:none;
+  opacity:0;visibility:hidden;transform:translate(-50%,-50%)}
+#praise::before{content:'';position:absolute;left:50%;top:50%;width:128%;height:150%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(4,12,26,.62) 0%,rgba(4,12,26,.38) 42%,rgba(4,12,26,0) 70%);z-index:-1}
+#praise.show{visibility:visible;animation:praiseInOut 4.2s cubic-bezier(.17,.84,.28,1) both}
+@keyframes praiseInOut{
+  0%{opacity:0;transform:translate(-50%,-43%) scale(.76)}
+  8%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+  14%{transform:translate(-50%,-50%) scale(1)}
+  80%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-52%) scale(1.02)}
+}
+#praise .pr-top{display:flex;align-items:center;justify-content:center;gap:.85em;color:#ffd78a;
+  font-size:clamp(11px,1.5vw,16px);letter-spacing:.3em;text-shadow:0 2px 10px #000c}
+#praise .pr-top::before,#praise .pr-top::after{content:'';height:1px;width:min(17vw,168px);
+  background:linear-gradient(90deg,transparent,#f6c67c)}
+#praise .pr-top::after{transform:scaleX(-1)}
+#praise .pr-seal{font:normal clamp(11px,1.3vw,15px)/1 Brush,"STXingkai","KaiTi",serif;color:#fff1d2;background:#a8301f;
+  padding:.32em .36em;border-radius:2px;letter-spacing:0;transform:rotate(-4deg);text-shadow:none;
+  box-shadow:0 0 0 1px #ffd9a8a8,0 0 14px #ff9a3b55}
+#praise .pr-word{margin-top:.16em;font-family:Brush,"STXingkai","KaiTi",serif;font-size:clamp(34px,7.4vw,88px);
+  line-height:1.12;letter-spacing:.05em;color:#fff4cf;white-space:nowrap;
+  text-shadow:0 0 24px rgba(255,203,112,.68),0 0 70px rgba(255,167,56,.3),0 2px 0 rgba(70,36,0,.35)}
+#praise .pr-sp{position:absolute;font-style:normal;color:#ffe6a8;opacity:0;text-shadow:0 0 12px #ffb64e}
+#praise.show .pr-sp{animation:prSpark 1.6s ease-out both}
+#praise .s1{left:12%;top:-8%;font-size:20px;animation-delay:.12s!important}
+#praise .s2{right:14%;top:-3%;font-size:14px;animation-delay:.36s!important}
+#praise .s3{left:7%;top:46%;font-size:12px;animation-delay:.5s!important}
+#praise .s4{right:8%;top:52%;font-size:19px;animation-delay:.22s!important}
+#praise .s5{left:31%;top:-20%;font-size:13px;animation-delay:.62s!important}
+@keyframes prSpark{0%{opacity:0;transform:scale(.3) rotate(0)}28%{opacity:1;transform:scale(1.2) rotate(40deg)}100%{opacity:0;transform:scale(.8) rotate(110deg) translateY(-14px)}}
+@media(orientation:landscape) and (min-width:700px){
+  .shade{background:linear-gradient(0deg,rgba(3,12,25,.68),transparent 34%),
+    radial-gradient(ellipse 60% 58% at 0 100%,rgba(3,12,25,.65),transparent),
+    radial-gradient(ellipse 48% 33% at 0 0,rgba(4,14,30,.71),transparent),linear-gradient(to bottom,rgba(6,15,26,.25),transparent 22%)}
+  #words{width:auto;bottom:max(68px,9vh);left:5.5vw;padding:0;text-align:left}
+  #note{justify-content:flex-start}
+  #note::before{display:none}
+  #route{left:2px;transform:none}
+}
+@media(max-width:360px){
+  #words{font-size:4.7vw;letter-spacing:.04em}
+  #place{gap:6px;left:14px}
+  h1{font-size:min(9.6vw,5.8vh)}
+  .duo{width:24px}
+}
+@media(max-height:520px){
+  #place{top:14px}
+  h1{font-size:34px}
+  #words{bottom:52px;font-size:16px}
+  #hint,#note{margin:1px 0;font-size:12px}
+  #route{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="lake" aria-label="跟随发光的手势，和同伴一起游西湖"></canvas>
+<canvas id="model" aria-hidden="true"></canvas>
+<canvas id="lights" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<header id="place">
+  <span id="stamp"></span><h1></h1>
+  <svg class="duo" aria-label="你和她，两盏灯" viewBox="0 0 36 34">
+    <defs>
+      <radialGradient id="ember"><stop stop-color="#fffdf0"/><stop offset=".58" stop-color="#ffcf79"/><stop offset="1" stop-color="#fa8a35"/></radialGradient>
+      <g id="lantern">
+        <path d="M0 0v6m-3 0h6m-6 12h6m-3 0v6" fill="none" stroke="#ffdc9b" stroke-width="1.2"/>
+        <ellipse rx="6.7" ry="5.9" cy="12" fill="url(#ember)" class="flame"/>
+        <ellipse rx="3.8" ry="5.9" cy="12" fill="none" stroke="#cb531c" opacity=".45"/>
+      </g>
+    </defs>
+    <use href="#lantern" x="8" y="1"/><use href="#lantern" x="26" y="8"/>
+  </svg>
+</header>
+<div id="words" role="status" aria-live="polite">
+  <div id="note"></div>
+  <p id="line"></p>
+  <div id="hint"></div>
+  <div id="route" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div id="praise" aria-hidden="true">
+  <div class="pr-top"><b class="pr-seal">夸</b><span class="pr-where"></span><b class="pr-seal">夸</b></div>
+  <div class="pr-word"></div>
+  <i class="pr-sp s1">✦</i><i class="pr-sp s2">✧</i><i class="pr-sp s3">✦</i><i class="pr-sp s4">✧</i><i class="pr-sp s5">✦</i>
+</div>
+<script src="water.js"></script>
+<script src="stage.js"></script>
+<script src="tour.js?v=2"></script>
+</body>
+</html>
