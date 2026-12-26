@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081422">
+<meta name="referrer" content="no-referrer">
+<title>游西湖 · 2027 跨年夜｜同一秒，同一片湖</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lake.css">
+<link rel="stylesheet" href="gift.css">
+</head>
+<body>
+<svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="tower" viewBox="0 0 54 45">
+<path d="M27 1v7m-12 5q7 1 12-7 4 7 12 7-11 4-24 0Zm5 2v3m14-3v3M13 19q7 1 14-3 7 4 14 3-12 5-28 0Zm6 2v4m16-4v4M10 26q7 1 17-4 9 5 17 4-18 5-34 0Zm8 2v5m5-4v3m8-3v4m5-5v6M1 35q5-3 11-1t12 0 12 0 16 0M8 39q5-3 11-1t12 0 14 0M18 42q5-1 9 0t9 0"/>
+</symbol>
+<symbol id="pair" viewBox="0 0 24 24">
+<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2c0-6 14-6 14 0v2m-.5-16c4.5.4 4.6 6.2.2 7M18 14q4 1 4 5v1"/>
+</symbol>
+<symbol id="boat" viewBox="0 0 24 24"><path d="M2 13h20l-4.5 5H6Zm5-1V9a5 5 0 0 1 10 0v3M5 21q3-1 7 0t8 0"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M12 22v-5L3 16l2-2-4-5 6 1 1-3 2 2 2-8 3 8 2-2 1 3 5-1-4 5 2 2-9 1"/></symbol>
+<symbol id="giftIcon" viewBox="0 0 24 24">
+<path d="M2 8H22V12H2ZM4 12V21H20V12M12 8V21M12 8C10 1 5 1 5 5Q5 8 12 8C14 1 19 1 19 5Q19 8 12 8Z"/>
+</symbol>
+</defs></svg>
+<canvas id="vista" aria-label="月下西湖，轻触放一盏河灯"></canvas>
+<section id="gate">
+  <div class="brand"><svg><use href="#tower"/></svg>杭州<span>·</span>西湖</div>
+  <main id="poster">
+    <div class="title">
+      <div class="eyebrow"><i></i>2027　跨年夜<i></i></div>
+      <h1 aria-label="游西湖"><b>游</b><b>西</b><b>湖</b><small>同舟</small></h1>
+      <p class="slogan">两处灯火，同一片湖。</p>
+    </div>
+    <div class="depart">
+      <div id="schedule">12 月 31 日　23:57:27 开船 · 北京时间</div>
+      <div id="ticker"><span>00</span> 天 <span>00</span> 时 <span>00</span> 分 <span>00</span> 秒</div>
+      <div class="actions">
+        <button class="primary" id="try"><svg><use href="#boat"/></svg>双人游玩</button>
+        <button id="create" hidden><svg><use href="#pair"/></svg>双人同游</button>
+      </div>
+      <p style="margin:.9em 0 0;font-size:12px;letter-spacing:.03em;opacity:.72;line-height:1.7">
+        跨年夜 23:57:27，两个人各用手机打开这个链接，就会同一秒开演。<br>点「双人游玩」，他就在船上。
+      </p>
+    </div>
+  </main>
+  <button id="myGift" hidden><svg><use href="#giftIcon"/></svg>查看我的礼券</button>
+  <div id="touch"><svg viewBox="0 0 38 26"><ellipse cx="19" cy="16" rx="17" ry="6"/><ellipse cx="19" cy="16" rx="9" ry="3"/><path d="M19 1q-7 9 0 10 7-1 0-10Z"/></svg>轻点湖面，放一盏河灯</div>
+</section>
+<div id="stage">
+  <iframe title="五站同游" id="tour" allow="autoplay"></iframe>
+  <iframe title="湖上电影《我们》" id="bench" allow="autoplay"></iframe>
+  <div id="shade"></div>
+  <section id="prologue">
+    <div id="first">2026 年的最后一个晚上。</div>
+    <div id="sync"><div class="clocks"><div>你<b>23:57:27</b></div><i>⇄</i><div>他<b>23:57:27</b></div></div><p>同一秒。同一片湖。</p></div>
+    <div id="opening"><strong>今晚，一起游西湖。</strong><p id="introText"></p></div>
+  </section>
+  <section id="hold">
+    <button id="commit" class="primary"><span></span></button>
+    <p id="pairState"></p>
+  </section>
+  <canvas id="show"></canvas>
+  <div id="credits" class="actions"><button class="primary" id="save"><svg><use href="#leaf"/></svg>纪念票与盲盒</button><button id="again">再玩一次</button></div>
+  <nav id="practice"><button id="chapters">选段试看</button></nav>
+</div>
+<header id="bar">
+  <button id="home" class="round" aria-label="离开本局"><svg><use href="#back"/></svg></button>
+  <button id="phones" class="round" aria-label="两部手机扫码上船" title="两部手机扫码上船" hidden><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm6 0v3m-6 3h3m3 0h1M6 6h1v1H6zm11 0h1v1h-1zM6 17h1v1H6z"/></svg></button>
+  <button id="help"  class="round" aria-label="玩法指引"><svg viewBox="0 0 24 24"><path d="M12 6q-5-3-10 0v14q5-3 10 0 5-3 10 0V6q-5-3-10 0v14M5 9q2-1 4 0m6 0q2-1 4 0"/></svg></button>
+  <button id="sound" class="round" aria-label="开启声音"><i></i><i></i><i></i><i></i><i></i></button>
+</header>
+<div id="notice" role="status"></div>
+<div id="mate" hidden><i></i><span id="mateText">他也在船上</span></div>
+<dialog id="modal">
+  <button id="cancel" class="round" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <section id="mobile">
+    <div class="eyebrow"><i></i>同舟 · 双人票<i></i></div>
+    <h2>两部手机，扫同一个码</h2>
+    <p>手机与电脑连上同一个 Wi-Fi。先扫码的人掌舵，后扫码的人提灯。请保留电脑上的服务窗口。</p>
+    <div id="dock"></div>
+    <p>船票含私人回忆，只给同行的人看。</p>
+    <button class="primary wide" id="boarded">收起船票</button>
+  </section>
+  <section id="room">
+    <div class="eyebrow"><i></i>西湖 · 双人船票<i></i></div>
+    <h2 id="welcome">同一条船，两个位置</h2>
+    <div id="seats"><div><svg><use href="#boat"/></svg><span>掌舵</span><em></em></div><div><svg><use href="#pair"/></svg><span>提灯</span><em></em></div></div>
+    <p id="tip"></p>
+    <div id="invite"><div id="qr"></div><div><p id="where">同一 Wi-Fi 下扫码登船</p><button id="copy">复制邀请链接</button></div></div>
+    <input id="url" readonly aria-label="邀请链接" hidden>
+    <button id="design" class="link">✧　画一朵藏在零点后的烟花</button>
+    <button id="ready" class="primary wide">我准备好了</button>
+  </section>
+  <section id="painting">
+    <div class="eyebrow"><i></i>湖上的秘密<i></i></div>
+    <h2>画一朵烟花</h2>
+    <p>写下一个字，或画个只有你们懂的记号。等「2027」散去，它会在两个人的夜空出现。</p>
+    <canvas id="pad" width="768" height="528"></canvas>
+    <div class="actions"><button id="clear">重画</button><button id="finish" class="primary">藏进夜空</button></div>
+  </section>
+  <section id="manual">
+    <div class="eyebrow"><i></i>跨年夜航<i></i></div>
+    <h2>今晚怎么游？</h2>
+    <p><b>同频</b>　两个人各用自己的手机打开同一个链接，不用扫码、不用连同一个 Wi-Fi。点「双人游玩」随时开船；到 12 月 31 日 23:57:27（北京时间），页面会自己开船。</p>
+    <p><b>五站</b>　跟着画面里的光圈：找锦鲤、点石塔、拨雾、放天灯、合荷灯。慢慢来，没做完也会到点自动接上后面的剧情。</p>
+    <p><b>靠岸</b>　长按装上胶片、打开放映机。看完《我们》后，一起点火、熄灯。烟花升起时，轻点一下夜空。</p>
+    <p><b>跨年当晚</b>　两个人同一秒看到同一幅画面，烟花一起升起。记得轻点一下屏幕打开声音（《发如雪》会在零点响起）。请把页面留在前台，别锁屏。</p>
+    <button class="primary wide" id="got">知道了</button>
+  </section>
+  <section id="jump"><h2>选段试看</h2><div id="jumps"></div></section>
+  <section id="exit"><h2>离开这趟船吗？</h2><p id="exitText"></p><div class="actions"><button id="quit">离开</button><button id="stay" class="primary">继续同游</button></div></section>
+  <section id="ticket">
+    <img id="card" alt="游西湖跨年纪念票">
+    <p>长按图片保存，或<a id="download" download="西湖同舟-2027.png">下载纪念票</a></p>
+    <button id="giftOpen" class="primary wide"><svg><use href="#giftIcon"/></svg><span>用纪念票抽盲盒礼物</span></button>
+  </section>
+</dialog>
+<dialog id="gift" aria-label="西湖跨年盲盒">
+  <button id="giftClose" class="round" aria-label="收起盲盒"><svg><use href="#close"/></svg></button>
+  <canvas id="giftSky" aria-hidden="true"></canvas>
+  <div id="giftLights" aria-hidden="true"></div>
+  <div id="giftIntro">
+    <div class="eyebrow"><i></i>游西湖　·　2027<i></i></div>
+    <h2>月下盲盒</h2>
+    <p>小猫把五张礼券，藏进了五只礼盒。</p>
+  </div>
+  <div id="giftChoices" role="group" aria-label="选一只礼盒，只能抽一次"></div>
+  <div id="giftStatus" role="status"></div>
+  <article id="giftCoupon" aria-label="我的礼券" hidden>
+    <div class="giftPaper">
+      <div class="giftArt">
+        <div class="giftMark">西 湖 同 舟　·　2027</div>
+      </div>
+      <div class="giftText">
+        <div class="giftFor">赠予　天才少女</div>
+        <h2 id="giftTitle"></h2>
+        <p id="giftWords"></p>
+      </div>
+      <div class="giftStub">
+        <div>一直有效</div>
+        <svg aria-hidden="true" viewBox="0 0 34 34"><use href="#pawSeal"/></svg>
+        <div>截图发我</div>
+      </div>
+    </div>
+    <div class="giftBack" aria-hidden="true"><svg viewBox="0 0 34 34"><use href="#pawSeal"/></svg></div>
+  </article>
+</dialog>
+<script src="gift.js"></script>
+<script src="sound.js"></script><script src="qrcode.js"></script><script src="vista.js"></script><script src="sketch.js"></script><script src="lake.js"></script>
+</body></html>
