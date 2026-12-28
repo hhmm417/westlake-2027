@@ -66,15 +66,21 @@ h1 small{font:400 .135em/1.12 var(--font);position:absolute;left:101%;bottom:20%
 #touch{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 4.2vh);left:50%;transform:translateX(-50%);white-space:nowrap;color:#e6d6be;letter-spacing:.18em;font-size:13px;display:flex;align-items:center;gap:12px}
 #touch svg{width:34px;height:24px;color:var(--gold);animation:shine 2.6s ease-in-out infinite}
 @keyframes shine{50%{opacity:.47;filter:drop-shadow(0 0 10px #ffd57f)}}
-body.play #gate{opacity:0;visibility:hidden}
+body.play #gate{opacity:0;visibility:hidden;transition:opacity .52s ease-in-out,visibility 0s .52s}
+body.play #gate *{pointer-events:none!important}
+#night{transform-origin:52% 52%}
 body.play #vista{pointer-events:none}
 #stage{z-index:2;overflow:hidden}
 iframe{opacity:0;transition:opacity .65s}
 iframe.active{opacity:1;pointer-events:auto}
+/* Keep the dormant, full-screen movie frame out of WebKit's touch hit test. */
+#stage.touring #bench{display:none}
+#tour.approaching{transition:none}
+#dawn{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 88% 35% at 46% 48%,#ffe5bd75,#ffd4a728 46%,transparent 100%)}
 #arrival{position:absolute;inset:0;opacity:0;pointer-events:none;background:center/cover no-repeat;
   transition:opacity 1.45s ease-in-out;transform-origin:50% 66%}
-#arrival.prepared{background-image:url("moon-3cc7664f3/assets/arrival-wide.webp")}
-@media(max-aspect-ratio:4/5){#arrival.prepared{background-image:url("moon-3cc7664f3/assets/arrival-portrait.webp")}}
+#arrival.prepared{background-image:url("moon-a4cd247f6/assets/arrival-wide.webp")}
+@media(max-aspect-ratio:4/5){#arrival.prepared{background-image:url("moon-a4cd247f6/assets/arrival-portrait.webp")}}
 #arrival.approach{opacity:1;animation:approach 5.5s ease-out both}
 @keyframes approach{from{transform:scale(1.045)}to{transform:scale(1)}}
 #bench.active{transition:opacity .92s ease-in-out}
@@ -117,7 +123,7 @@ dialog input{width:100%;padding:10px;border:0;background:#ffffff18;color:white}
 #manual p{text-align:left;margin:0 0 19px}
 #manual b{color:#eacc94}
 .link{color:var(--gold);border:0;background:none;font-size:14px;letter-spacing:.07em;margin:6px auto}
-#pad{display:block;touch-action:none;width:100%;height:auto;margin-top:17px;border:1px solid #d7c29940;border-radius:12px;background:linear-gradient(#0310275c,#02071782),url("moon-3cc7664f3/assets/dusk.webp") right/cover}
+#pad{display:block;touch-action:none;width:100%;height:auto;margin-top:17px;border:1px solid #d7c29940;border-radius:12px;background:linear-gradient(#0310275c,#02071782),url("moon-a4cd247f6/assets/dusk.webp") right/cover}
 #jumps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 #jumps button{padding:0 10px;font-size:14px}
 #ticket img{width:100%;max-height:56vh;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
@@ -217,8 +223,8 @@ h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;
 @media(max-width:600px){#frame{inset:6px 8px}#until{font-size:11px}#first span{font-size:.5em}}
 @media(orientation:landscape) and (max-height:580px){#verse{display:none}}
 
-@font-face{font-family:GiftInk;src:url("moon-3cc7664f3/assets/gift-ink.woff2") format("woff2");font-display:swap}
-@font-face{font-family:GiftSong;src:url("moon-3cc7664f3/assets/gift-song.woff2") format("woff2");font-display:swap}
+@font-face{font-family:GiftInk;src:url("moon-a4cd247f6/assets/gift-ink.woff2") format("woff2");font-display:swap}
+@font-face{font-family:GiftSong;src:url("moon-a4cd247f6/assets/gift-song.woff2") format("woff2");font-display:swap}
 #myGift,#ticket,#credits #save,#gift{font-family:GiftSong,var(--font)}
 #myGift{position:absolute;pointer-events:auto;bottom:calc(env(safe-area-inset-bottom) + 2.6vh);left:50%;
   transform:translateX(-50%);height:38px;font-size:13px;color:#ffdb9f;background:#05132bc9}
@@ -240,7 +246,7 @@ h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;
   --box:clamp(74px,min(17vw,23dvh),173px);
   width:100vw;max-width:none;height:100%;max-height:none;position:fixed;inset:0;padding:0;margin:0;
   color:#ffebc6;overflow:hidden;box-shadow:none;border:0;border-radius:0;
-  background:linear-gradient(#020e1d33 28%,#0919311a 45%,#061426aa 76%,#051123e3),url("moon-3cc7664f3/assets/dusk.webp") center /cover;
+  background:linear-gradient(#020e1d33 28%,#0919311a 45%,#061426aa 76%,#051123e3),url("moon-a4cd247f6/assets/dusk.webp") center /cover;
   perspective:1250px;isolation:isolate;
 }
 #gift::backdrop{background:#061120;backdrop-filter:none}
@@ -333,7 +339,7 @@ h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 19px 42px #02091491,0 0 44px #ffbc5238;
   background:linear-gradient(135deg,#f8dfa7,#fdf1d4 41%,#fff5dd 58%,#efd39d)}
 .giftPaper::before,.giftBack::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:url("moon-3cc7664f3/assets/gift-paper.webp") repeat;mix-blend-mode:soft-light;opacity:.24}
+  background:url("moon-a4cd247f6/assets/gift-paper.webp") repeat;mix-blend-mode:soft-light;opacity:.24}
 .giftPaper::after,.giftBack::after{content:"";position:absolute;pointer-events:none;inset:2.1cqw;border-radius:2.6cqw;
   border:1.5px solid #d9984b;box-shadow:0 0 0 3px #fff1b780, inset 0 0 0 2px #ffdf9736}
 .giftBack{
@@ -341,7 +347,7 @@ h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;
   color:#ffdf94;transform:rotateY(180deg);
 }
 .giftBack svg{width:37%;height:auto;border:2px solid currentColor;border-radius:50%;padding:4cqw;transform:rotate(-12deg)}
-.giftArt{height:59.35cqw;background:url("moon-3cc7664f3/assets/gift-night.svg") center/cover;border-bottom:1px solid #dba351}
+.giftArt{height:59.35cqw;background:url("moon-a4cd247f6/assets/gift-night.svg") center/cover;border-bottom:1px solid #dba351}
 .giftMark{color:#fce0a5;padding-top:6.35cqw;letter-spacing:.25em;font:3.25cqw Georgia,GiftSong,var(--font)}
 .giftText{height:64.65cqw;padding:0 8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .giftFor{font:3.68cqw GiftSong,var(--font);letter-spacing:.16em;color:#945633;text-indent:.16em}
@@ -356,7 +362,7 @@ h1::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:150%;
 .giftStub svg{width:13cqw;height:13cqw;transform:rotate(-13deg);padding:1.8cqw;
   background:#a93825;border-radius:50%;box-shadow:0 0 0 1px #f9df9f,0 0 0 2px #a93825;color:#fff0bc}
 @media(max-aspect-ratio:11/10){
-  #gift{--box:min(29.5vw,18.3dvh);background-image:linear-gradient(#020e1d33 28%,#0919311a 45%,#061426aa 76%,#051123e3),url("moon-3cc7664f3/assets/dusk-portrait.webp")}
+  #gift{--box:min(29.5vw,18.3dvh);background-image:linear-gradient(#020e1d33 28%,#0919311a 45%,#061426aa 76%,#051123e3),url("moon-a4cd247f6/assets/dusk-portrait.webp")}
   #giftIntro{top:max(58px,12%)}
   #giftIntro h2{font-size:clamp(40px,min(8.2vh,14.8vw),94px);margin:.27em 0 .2em}
   #giftIntro p,#giftStatus{font-size:clamp(13px,min(3.7vw,2.1vh),19px)}
@@ -585,9 +591,9 @@ body.cities #chapters:hover,body.cities #chapters:focus-visible{opacity:1}
 </defs></svg>
 <div id="night" aria-hidden="true">
   <picture id="scene">
-    <source media="(max-aspect-ratio:63/100)" srcset="moon-3cc7664f3/assets/phone.webp">
-    <source media="(max-aspect-ratio:11/10)" srcset="moon-3cc7664f3/assets/tablet.webp">
-    <img id="shore" alt="" fetchpriority="high" src="moon-3cc7664f3/assets/dusk.webp">
+    <source media="(max-aspect-ratio:63/100)" srcset="moon-a4cd247f6/assets/phone.webp">
+    <source media="(max-aspect-ratio:11/10)" srcset="moon-a4cd247f6/assets/tablet.webp">
+    <img id="shore" alt="" fetchpriority="high" src="moon-a4cd247f6/assets/dusk.webp">
   </picture>
   <img id="boatStill" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTEwMCIgaGVpZ2h0PSIzNDIiIHZpZXdCb3g9IjAgMCA1NTAgMTcxIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJ3b29kIiB4Mj0iMCIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzgwNDczMSIvPjxzdG9wIG9mZnNldD0iLjIzIiBzdG9wLWNvbG9yPSIjNDUyMzI1Ii8+PHN0b3Agb2Zmc2V0PSIuMzciIHN0b3AtY29sb3I9IiMxYzE0MWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTBkMWEiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0icm9vZiIgeDI9Ii4wNCIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzYwNzE4NCIvPjxzdG9wIG9mZnNldD0iLjE2IiBzdG9wLWNvbG9yPSIjMjYzNDQzIi8+PHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiMxMDE5MjgiLz48c3RvcCBvZmZzZXQ9Ii45MyIgc3RvcC1jb2xvcj0iIzA3MGYxOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI5MWExYyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXBlciIgeDI9Ii4wMiIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzUxMjAyMCIvPjxzdG9wIG9mZnNldD0iLjI3IiBzdG9wLWNvbG9yPSIjYWQ0ODIxIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNmZmQwNzMiLz48c3RvcCBvZmZzZXQ9Ii45IiBzdG9wLWNvbG9yPSIjZmY5OTM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTUzYjFjIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9InNpbGsiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmFkMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmRhNzMiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZmY5NDMyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTg0NzFlIi8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmYWUzMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iI2ZmNzgyNCIgc3RvcC1vcGFjaXR5PSIuMjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjY4MjQiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHBhdHRlcm4gaWQ9ImJhbWJvbyIgd2lkdGg9IjciIGhlaWdodD0iMjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTS41IDB2MjAiIHN0cm9rZT0iIzI4MTYxNiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNDgiLz4KICA8L3BhdHRlcm4+CiAgPHBhdHRlcm4gaWQ9InBhbmVscyIgd2lkdGg9IjQzIiBoZWlnaHQ9Ijc4IiB4PSI2IiB5PSI1NyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cGF0aCBmaWxsPSIjMzIxNjE3IiBkPSJNMCAwaDV2NzhIMHpNMCA0MGg0M3YySDB6TTAgMTNoNDN2Mkgwek0yMyAwaDF2NzhoLTF6Ii8+CiAgICA8cGF0aCBkPSJNNiAwdjc2IiBzdHJva2U9IiNmZmM2NzIiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPC9wYXR0ZXJuPgogIDxnIGlkPSJsYW1wIj4KICAgIDxwYXRoIGQ9Ik0wIC0yOHYxNW0wIDI4djEzIiBzdHJva2U9IiM4MDI0MWMiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZmlsbD0iIzUwMTcxOCIgZD0iTS02IC0xNWgxMnYzMEgtNnoiLz4KICAgIDxlbGxpcHNlIHJ4PSIxMiIgcnk9IjEzIiBmaWxsPSJ1cmwoI3NpbGspIi8+CiAgICA8Y2lyY2xlIHI9IjQ4IiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgICA8ZWxsaXBzZSByeD0iNiIgcnk9IjEwIiBmaWxsPSIjZmZmOGFkIi8+CiAgPC9nPgo8L2RlZnM+CjwhLS0gVGhlIHNjdWxsIHBhc3NlcyB1bmRlciB0aGUgc3Rlcm4uIC0tPgo8cGF0aCBkPSJNMzU0IDk0TDUyMiAxNjQgNTM4IDE2NiA1NDggMTcwSDUxOUwzNTMgOTlaIiBmaWxsPSIjMGIxMDFhIi8+CjxwYXRoIGQ9Ik0zNTMgOTRMNTIyIDE2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGM3NDYxIi8+CjxwYXRoIGQ9Ik04OCAxMjJMMTAwIDg1IDEwMyA4NCA5OSAxMjhNNDA4IDEyMWw4LTMyaDVsLTIgMzciIGZpbGw9IiMxMzEyMWIiLz4KPHBhdGggZD0iTTc0IDEyMVEyODUgMTM4IDQzNyAxMTlMNDg2IDEyN1EyNDUgMTcwIDI1IDExOVoiIGZpbGw9IiM1MTI2MWEiLz4KPHBhdGggZD0iTTEzMSA2MEgzNzRWMTMySDEzMVoiIGZpbGw9IiMxYTExMTgiLz4KPHBhdGggZD0iTTE2MiA1OEwzNjEgNTRWMTIyTDE2MiAxMzBaIiBmaWxsPSJ1cmwoI3BhcGVyKSIvPgo8cGF0aCBkPSJNMTYyIDU4TDM2MSA1NFYxMjJMMTYyIDEzMFoiIGZpbGw9InVybCgjcGFuZWxzKSIvPgo8cGF0aCBmaWxsPSIjMjgxNjFiIiBkPSJNMTU3IDU2aDd2NzJoLTd6bTc0IDBoOXY3NGgtOXptODgtMmg3djY5aC03em0zNCAxaDE2djY3aC0xNnoiLz4KPHBhdGggZD0iTTExMyA1OFExMTkgMTUgMTU3IDEyTDM0NSAxMFEzNjkgMTQgMzkyIDUxTDM5MiA2NVEyNjQgNzEgMTEzIDY5WiIgZmlsbD0idXJsKCNyb29mKSIvPgo8cGF0aCBkPSJNMTEzIDU4UTExOSAxNSAxNTcgMTJMMzQ1IDEwUTM2OSAxNCAzOTIgNTFMMzkyIDY1UTI2NCA3MSAxMTMgNjlaIiBmaWxsPSJ1cmwoI2JhbWJvbykiLz4KPHBhdGggZD0iTTExMiA2OFExNDIgLTM3IDE3NyA2OCIgZmlsbD0iIzEwMTUyMCIgc3Ryb2tlPSIjNDIzMDI4IiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTTExNiA2NFExNDMgLTIxIDE3NCA2NCIgc3Ryb2tlPSIjYmU3NDQxIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0xNTQgMTJRMTgyIDE0IDE4OSA2OE0yMjggMTFRMjU0IDE0IDI1OSA2N00zMTEgMTFRMzQyIDE2IDM0NiA2Nk0zNDQgMTFRMzc2IDE4IDM4NyA2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGMxMjFjIiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTTExMCA2N0wzOTIgNjQiIHN0cm9rZT0iI2FlNjIyZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMDkgNzFMMzkzIDY3IiBzdHJva2U9IiMyNjE4MWIiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNMTI0IDY3djYxbTI2Mi02M3Y1NiIgc3Ryb2tlPSIjMTYwZjE0IiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTEzMCA2N3Y2MG0yNTItNjB2NTIiIHN0cm9rZT0iI2QwODc0NSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0yMCAxMDlRMTAwIDEzNSAyNzggMTMxUTQ0MCAxMjYgNDkxIDExMEw0NzggMTUzUTI4NyAxODIgNjAgMTU5UTM2IDE0MyAyMCAxMDkiIGZpbGw9InVybCgjd29vZCkiLz4KPHBhdGggZD0iTTIwIDEwN1ExMDEgMTM2IDI4MiAxMzBRNDQxIDEyNCA0OTIgMTA5IiBzdHJva2U9IiMwZTBlMTQiIHN0cm9rZS13aWR0aD0iOSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMjIgMTA0UTk0IDEzNSAyODAgMTI3UTQyNSAxMjMgNDkxIDEwNk0yOSAxMjFRMTE1IDE0OCAyNzggMTQyUTQ0NCAxMzUgNDgzIDExOSIgc3Ryb2tlPSIjY2U4MzQzIiBzdHJva2Utd2lkdGg9IjEuNyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNDEgMTMzUTIyOSAxNzQgNDgwIDEzMU01NSAxNDZRMjY0IDE4MSA0NzkgMTQ0IiBzdHJva2U9IiM1OTMxMjUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0xNiA5OUw1NCAxMTMgNDggMTMzIDIzIDExOFoiIGZpbGw9IiMxOTEzMWIiLz4KPHBhdGggZD0iTTQ1IDExM0w0NCA2NlE0OCA0MiA2NiA1OUw3MCA2NyIgc3Ryb2tlPSIjMWQxMDEwIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz4KPHVzZSB4bGluazpocmVmPSIjbGFtcCIgeD0iNjkiIHk9IjgzIi8+Cjx1c2UgeGxpbms6aHJlZj0iI2xhbXAiIHg9IjE0MCIgeT0iODgiLz4KPHVzZSB4bGluazpocmVmPSIjbGFtcCIgeD0iMzc0IiB5PSI4NiIvPgo8L3N2Zz4NCg==" alt="">
   <canvas id="vista"></canvas>
@@ -621,6 +627,7 @@ body.cities #chapters:hover,body.cities #chapters:focus-visible{opacity:1}
   <iframe title="湖上电影《我们》" id="bench" allow="autoplay"></iframe>
   <div id="sceneWait" hidden role="status">湖上灯火渐亮…</div>
   <div id="shade"></div>
+  <div id="dawn" aria-hidden="true"></div>
   <section id="prologue" hidden>
     <div id="first"><em>序 幕</em><strong>2026 年的最后一个晚上。</strong><span>西湖上，灯还亮着。</span></div>
     <div id="sync"><em>两 地 · 同 一 刻</em><div class="clocks"><div>你<b>23:57:27</b></div><i>⇄</i><div>他<b>23:57:27</b></div></div><p>同一秒。同一片湖。</p></div>
@@ -987,10 +994,16 @@ window.vista=(()=>{
   const cv=document.getElementById('vista'), night=document.getElementById('night');
   const shore=document.getElementById('shore'), boat=document.getElementById('boatStill');
   const g=cv.getContext('2d',{alpha:true});
-  function load(file){const img=new Image();img.src='moon-3cc7664f3/assets/'+file;return img}
+  function load(file){const img=new Image();img.src='moon-a4cd247f6/assets/'+file;return img}
   let W=0,H=0,ratio,mobile,sky,last=-1,t=0,lanterns=[],sprite,geometry;
-  let active=false,broken=false;
+  let active=false,broken=false,lights;
   const still=matchMedia('(prefers-reduced-motion: reduce)');
+  const nearLamps=[[.096,.578,11],[.24,.534,5],[.857,.554,7],[.938,.606,12],[.056,.81,14],[.92,.776,8]];
+  const wideLamps=[[.046,.815,16],[.505,.751,11],[.872,.799,17],[.947,.69,8],[.656,.913,23],[.972,.95,31]];
+  const windows=[-.377,-.245,-.023,.177];
+  const specks=Array.from({length:90},(_,i)=>({
+    x:.5+.48*Math.sin(i*83.17+1),y:.52+.47*Math.cos(i*51.741),r:.45+.375*(Math.sin(i)+1)
+  }));
   function resize(){
     W=night.clientWidth;H=night.clientHeight;
     if(!W||!H)return;
@@ -1041,38 +1054,94 @@ window.vista=(()=>{
     }
     return sprite;
   }
-  function glow(x,y,r,c,opacity){
-    const b=g.createRadialGradient(x,y,0,x,y,r);
+  function glow(ctx,x,y,r,c,opacity){
+    const b=ctx.createRadialGradient(x,y,0,x,y,r);
     b.addColorStop(0,'rgba('+c+','+opacity+')');b.addColorStop(.25,'rgba('+c+','+opacity*.42+')');b.addColorStop(1,'rgba('+c+',0)');
-    g.fillStyle=b;g.fillRect(x-r,y-r,r*2,r*2);
+    ctx.fillStyle=b;ctx.fillRect(x-r,y-r,r*2,r*2);
   }
-  function oval(x,y,w,h,c){
-    g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill();
+  function oval(ctx,x,y,w,h,c){
+    ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fill();
+  }
+  function tile(w,h,paint){
+    const image=document.createElement('canvas');image.width=w;image.height=h;
+    paint(image.getContext('2d'));
+    return image;
+  }
+  function lanternArt(c){
+    c.translate(256,256);c.scale(64,64);
+    glow(c,0,-.42,3.5,'255,113,18',.52);
+    const p=c.createRadialGradient(-.06,-.55,0,0,-.38,1.19);
+    p.addColorStop(0,'#fffdda');p.addColorStop(.43,'#ffcc60');p.addColorStop(.72,'#ed6424');p.addColorStop(1,'#9b3221');
+    c.fillStyle=p;c.beginPath();c.moveTo(-.91,-.94);c.lineTo(0,-1.15);c.lineTo(.82,-.94);c.lineTo(.76,-.11);c.lineTo(0,.06);c.lineTo(-.78,-.09);c.fill();
+    c.fillStyle='#f2782747';c.beginPath();c.moveTo(0,.04);c.lineTo(-.04,-.8);c.lineTo(.82,-.94);c.lineTo(.76,-.11);c.fill();
+    oval(c,-.04,-.95,.73,.15,'#fff5ac');oval(c,-.06,-1.12,.08,.24,'#fffde0');
+    oval(c,0,.049,1.06,.074,'#451f15');glow(c,0,-.8,1.75,'255,175,40',.33);
+  }
+  // Store one cycle of the 22 broken bands for near and far lights. Sample
+  // neighbouring phases so even a slow sway does not jump between cells.
+  function reflections(c){
+    for(let i=0;i<64;i++){
+      const x=(i%8)*160,y=(i>>3)*88;
+      const phase=i*Math.PI/32;
+      for(let j=0;j<22;j++){
+        const s=j/22,k=phase+j*26;
+        const dx=Math.sin(k-j*5)+.4*Math.cos(k+phase+j*7.8);
+        const w=(1-s*.55)*(.48+.36*Math.sin(k+1.3));
+        const color='rgba(255,'+(150+Math.round(45*dx))+',64,'+(.42*(1-s))+')';
+        const a=dx*(s+.16),b=(.06+s)*3.25;
+        oval(c,x+56+24*a,y+4+24*b,w*24,2.45,color);
+        oval(c,x+136+10*a,y+4+10*b,w*10,2.3,color);
+      }
+    }
+  }
+  function makeLights(){
+    return {
+      lamp:tile(512,512,lanternArt),
+      dust:tile(48,48,c=>{
+        glow(c,24,24,24,'255,161,58',.41);oval(c,24,24,4,4,'rgba(255,224,141,.82)');
+      }),
+      halo:tile(96,96,c=>glow(c,48,48,48,'255,140,35',1)),
+      glints:tile(1280,704,reflections)
+    };
   }
   function reflect(x,y,r,n){
-    for(let j=0;j<22;j++){
-      const s=j/22,k=t*2+j*26+n,dx=Math.sin(k-j*5)+.4*Math.cos(1.3*k);
-      oval(x+r*dx*(s+.16),y+(.06+s)*r*3.25,r*(1-s*.55)*(.48+.36*Math.sin(k+1.3)),.5+r*.052,'rgba(255,'+(150+Math.round(45*dx))+',64,'+(.42*(1-s))+')');
+    const alpha=g.globalAlpha,phase=(t*2+n)*32/Math.PI;
+    const first=Math.floor(phase),mix=phase-first;
+    const far=r<5,w=far?48:112,h=far?40:88,k=r/(far?10:24);
+    for(let j=0;j<2;j++){
+      const slot=(first+j)&63;
+      g.globalAlpha=alpha*(j?mix:1-mix);
+      g.drawImage(lights.glints,(slot%8)*160+(far?112:0),(slot>>3)*88,w,h,x-w*k*.5,y-4*k,w*k,h*k);
     }
+    g.globalAlpha=alpha;
   }
   function lamp(x,y,r,n){
     g.save();g.translate(x,y);g.rotate(Math.sin(t+n)*.07);
-    reflect(0,0,r,n);glow(0,-r*.42,r*3.5,'255,113,18',.52);
-    g.scale(r,r);
-    const p=g.createRadialGradient(-.06,-.55,0,0,-.38,1.19);
-    p.addColorStop(0,'#fffdda');p.addColorStop(.43,'#ffcc60');p.addColorStop(.72,'#ed6424');p.addColorStop(1,'#9b3221');
-    g.fillStyle=p;g.beginPath();g.moveTo(-.91,-.94);g.lineTo(0,-1.15);g.lineTo(.82,-.94);g.lineTo(.76,-.11);g.lineTo(0,.06);g.lineTo(-.78,-.09);g.fill();
-    g.fillStyle='#f2782747';g.beginPath();g.moveTo(0,.04);g.lineTo(-.04,-.8);g.lineTo(.82,-.94);g.lineTo(.76,-.11);g.fill();
-    oval(-.04,-.95,.73,.15,'#fff5ac');oval(-.06,-1.12,.08,.24,'#fffde0');
-    oval(0,.049,1.06,.074,'#451f15');glow(0,-.8,1.75,'255,175,40',.33);g.restore();
+    reflect(0,0,r,n);
+    g.drawImage(lights.lamp,-4*r,-4*r,8*r,8*r);
+    g.restore();
   }
-  function skiff(intro){
+  function skiff(departure){
     const boat=hull();if(!boat)return;
-    const w=mobile?Math.min(W*.508,H*.25):Math.min(W*.26,H*.44),h=w*.31;
-    const x=W*(mobile?.548:.696)+Math.sin(t*.18)*w*.031+w*intro*.07;
-    const y=sky+H*(mobile?.087:.163)+Math.sin(t*1.1)*1.5;
+    const span=mobile?Math.min(W*.508,H*.25):Math.min(W*.26,H*.44);
+    const w=span*(1-.092*departure),h=w*.31;
+    const x=W*(mobile?.548:.696)+Math.sin(t*.18)*span*.031-span*departure*.22;
+    const y=sky+H*(mobile?.087:.163)+Math.sin(t*1.1)*1.5-span*departure*.092;
     g.save();g.translate(x,y);g.rotate(Math.sin(t*.93)*.006);
-    oval(0,0,w*.51,h*.058,'#051626a6');
+    // The scull trails the boat on the right. Let the warm wake widen and
+    // dissipate as the camera approaches the pavilion.
+    if(departure>0&&departure<1){
+      const strength=Math.sin(Math.PI*departure);
+      g.strokeStyle='#ffc782';g.lineWidth=.82;
+      for(let i=0;i<8;i++){
+        const u=(t*.64+i/8)%1;
+        const a=w*(.36+.34*u),b=h*(.02+.34*u)+1.3*Math.sin(4*t+12*u);
+        g.globalAlpha=.29*strength*Math.sin(Math.PI*u);
+        g.beginPath();g.moveTo(a-w*.09,b);g.quadraticCurveTo(a,b+1.8,a+w*.075,b-1);g.stroke();
+      }
+      g.globalAlpha=1;
+    }
+    oval(g,0,0,w*.51,h*.058,'#051626a6');
     g.drawImage(boat,-w/2,-h,w,h);
     for(let j=0;j<32;j++){
       const s=j/32;
@@ -1080,28 +1149,28 @@ window.vista=(()=>{
       g.drawImage(boat,0,boat.height*(1-(j+1)/32),boat.width,boat.height/32,-w*.5+(2.2+s*6)*Math.sin(2*t+j*14.3),s*h*.82,w,h*.82/32+.22);
     }
     g.globalAlpha=1;
-    for(const nx of [-.377,-.245,-.023,.177]){
-      glow(w*nx,-h*.46,w*.075,'255,140,35',.32+.09*Math.sin(t*2+nx*9));
+    for(const nx of windows){
+      g.globalAlpha=.32+.09*Math.sin(t*2+nx*9);
+      g.drawImage(lights.halo,w*(nx-.075),-h*.46-w*.075,w*.15,w*.15);
+      g.globalAlpha=1;
       reflect(w*nx,2,w*.049,nx*10);
     }
     g.restore();
   }
-  function draw(ms,elapsed){
+  function draw(ms,elapsed,departure){
     if(!g||broken||!W||!H||elapsed>=14||document.hidden)return;
     const quiet=still.matches&&elapsed<0&&!lanterns.length&&active;
-    if(last>=0&&(quiet||ms-last<32))return;
+    if(last>=0&&(quiet||ms-last<(elapsed>=0?15:32)))return;
     last=ms;t=ms*.001;
     if(!geometry)plate();
-    const intro=Math.min(1,Math.max(0,(elapsed-8)/5)),z=1+intro*intro*.36;
+    if(!lights)lights=makeLights();
     // The photo underneath always supplies the sky. Only ripple the water.
     // A transparent, explicitly cleared canvas avoids accumulated bloom on mobile.
     g.setTransform(ratio,0,0,ratio,0,0);
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
     g.clearRect(0,0,W+1,H+1);
-    g.save();g.translate(W*(mobile?.55:.69)*(1-z),H*.6*(1-z));g.scale(z,z);
     if(geometry&&shore.complete&&shore.naturalWidth){
       const p=geometry;
-      if(z>1)g.drawImage(shore,p.x,p.y,p.w,p.h,0,0,W,H);
       const rows=mobile?55:72, dy=(H-sky)/rows;
       for(let j=0;j<rows;j++){
         const f=j/rows,y=sky+j*dy,move=(.48+f*1.96)*Math.sin(t*1.43+j*1.68);
@@ -1114,8 +1183,8 @@ window.vista=(()=>{
       const py=sky+H*(.01+.075*k)+Math.sin(t+i)*.85;
       if((mobile||px>W*.42)&&Math.abs(px/W-(mobile?.57:.68))>.115)lamp(px,py,1+k*k*(mobile?3.1:4.8),i);
     }
-    skiff(intro);
-    for(const [x,y,r] of (mobile?[[.096,.578,11],[.24,.534,5],[.857,.554,7],[.938,.606,12],[.056,.81,14],[.92,.776,8]]:[[.046,.815,16],[.505,.751,11],[.872,.799,17],[.947,.69,8],[.656,.913,23],[.972,.95,31]])){
+    skiff(still.matches?0:departure);
+    for(const [x,y,r] of (mobile?nearLamps:wideLamps)){
       if(!mobile&&H<=610&&x===.656)continue;
       lamp(W*x+Math.sin(t*.24+x*13)*6,H*y+Math.sin(t+x*23)*1.9,r*Math.min(1.6,H/820),x*13)
     }
@@ -1130,18 +1199,19 @@ window.vista=(()=>{
     }
     g.globalCompositeOperation='source-over';
     for(let i=0;i<(mobile?55:90);i++){
-      const x=W*(.5+.48*Math.sin(i*83.17+1))+12*Math.sin(t*.37+i);
-      const y=H*(.52+.47*Math.cos(i*51.741))+10*Math.cos(t*.28+i*3);
+      const speck=specks[i];
+      const x=W*speck.x+12*Math.sin(t*.37+i);
+      const y=H*speck.y+10*Math.cos(t*.28+i*3);
       const a=(.5+.5*Math.cos(t*1.18+i))**2*(mobile?.69:.92);
       if(a<.09)continue;
-      const r=.45+.75*(Math.sin(i)+1)*.5;
-      glow(x,y,r*6,'255,161,58',a*.41);oval(x,y,r,r,'rgba(255,224,141,'+a*.82+')')
+      const r=speck.r*6;
+      g.globalAlpha=a;g.drawImage(lights.dust,x-r,y-r,r*2,r*2);
     }
-    g.restore();
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
     if(!active&&sprite){night.classList.add('ready');active=true}
   }
-  function frame(ms,elapsed){
-    try{draw(ms,elapsed)}
+  function frame(ms,elapsed,departure=0){
+    try{draw(ms,elapsed,departure)}
     catch(e){
       broken=true;active=false;night.classList.remove('ready');console.warn('保留静态湖景',e);
     }
@@ -1284,11 +1354,24 @@ window.ink=(()=>{
 'use strict';
 const $=id=>document.getElementById(id), modal=$('modal'),arrival=$('arrival');
 let tour=$('tour'),bench=$('bench');
-const START=Date.parse('2026-12-31T23:57:27+08:00'),TOTAL=239,ZERO=153,TAIL_AT=205.5;
+// The first burst is 80 s into the film. Count back from Beijing midnight
+// so early rendering and boarding never change the scheduled performance.
+const FILM_AT=73,ZERO=FILM_AT+80,TOTAL=239,TAIL_AT=205.5;
+const START=Date.parse('2027-01-01T00:00:00+08:00')-ZERO*1000;
 const stops=[10,21.5,33.5,45.5,57.5,69.5,77,142.7];
 const liveAt=()=> (Date.now()-START)/1000, tick=()=>performance.now()/1000;
 let mode='gate', t=-1, soloAt=0,soloStart=0,done=[],movieSound,awake,hot=false,muted=false;
 let phase=-1,noticeTimer,lastBoard=-1,draft='',held=null,healthy=false,catUntil=0,lastTicker=null;
+const night=$('night'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let departAt=null,approach=0;
+let lastIntroFrame=0,slowFrames=0;
+const cacheArrival=()=>still.matches||slowFrames>=8;
+function ease(start,end,value){
+  const u=Math.max(0,Math.min(1,(value-start)/(end-start)));
+  return u*u*(3-2*u)
+}
+// Even a late boarding at the 10 s hold gets a beat of its own before daybreak.
+const dawnAt=()=>Math.max(10.15,departAt+1);
 const role=()=>0,mask=i=>done[i]||0;
 const silent={ensure(){},mute(){},tap(){},update(){},muted:true};
 const soloSound=window.SW?.tour()||silent;
@@ -1324,8 +1407,8 @@ function wake(){
 // Keep at most two decoded tracks, so a tap on the lake never decodes the whole film.
 const tracks=[
   ['bgm-tour.mp3',0,73,.42],['bgm-memoir.mp3',83,140,.45],
-  ['bgm.mp3',153,TAIL_AT,.55],['bgm-tail.mp3',TAIL_AT,Infinity,.50],
-  ['lake-fx.mp3',143,153,.91]
+  ['bgm.mp3',ZERO,TAIL_AT,.55],['bgm-tail.mp3',TAIL_AT,Infinity,.50],
+  ['lake-fx.mp3',143,ZERO,.91]
 ].map(([file,start,end,gain])=>({file,start,end,gain,retry:0}));
 // The final shot freezes at TOTAL. Keep time independently while choosing a gift.
 // The tail file is the whole song from the chorus; it repeats from its start and
@@ -1345,7 +1428,7 @@ function prepare(sound){
   if(!ctx||sound.pending||sound.buffer||tick()<sound.retry||!window.AbortController)return;
   sound.pending=true;
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
-  fetch('moon-3cc7664f3/audio/'+sound.file,{signal:abort.signal}).then(r=>{
+  fetch('moon-a4cd247f6/audio/'+sound.file,{signal:abort.signal}).then(r=>{
     if(!r.ok)throw new Error('audio');return r.arrayBuffer()
   }).then(b=>ctx.decodeAudioData(b)).then(b=>sound.buffer=b)
     .catch(()=>{sound.retry=tick()+6}).finally(()=>{clearTimeout(timer);sound.pending=false});
@@ -1411,11 +1494,15 @@ document.addEventListener('visibilitychange',()=>{
 });
 function complete(i){
   if((mask(i)&1)||t<0)return;
+  if(i===0)departAt=t;
   done[i]=3;soloSound.tap?.('lamp')
 }
 window.__lake={
-  tourTime:()=>t>=13&&t<73?t-13:-1,
-  benchTime:()=>t>=73?t-73:-1,
+  // Hold the game clock at zero while the pavilion comes into view.
+  tourTime:()=>t>=13&&t<73?t-13:t>=9.8&&t<13&&departAt!==null?0:-1,
+  get approach(){return cacheArrival()?0:approach},
+  get holdFirstFrame(){return t<13&&cacheArrival()},
+  benchTime:()=>t>=FILM_AT?t-FILM_AT:-1,
   catMoment(){catUntil=tick()+3.6},
   benchSound(params){
     if(movieSound&&!movieSound.muted)movieSound.mute();
@@ -1432,7 +1519,7 @@ function preloadFilm(){
   if(prefetched||healthy||loadingBench)return;
   prefetched=true;
   const link=document.createElement('link');
-  link.rel='prefetch';link.href='moon-3cc7664f3/bench/index.html';link.fetchPriority='low';
+  link.rel='prefetch';link.href='moon-a4cd247f6/bench/index.html';link.fetchPriority='low';
   document.head.append(link);
 }
 function ensureTour(){
@@ -1443,7 +1530,7 @@ function ensureTour(){
     try{tourReady=!!tour.contentWindow.__mission}catch{tourReady=false}
     if(!tourReady&&tourTries<2)ensureTour()
   };
-  tour.src='moon-3cc7664f3/tour/index.html'+(tourTries>1?'?retry=1':'')
+  tour.src='moon-a4cd247f6/tour/index.html'+(tourTries>1?'?retry=1':'')
 }
 // The tour owns a second WebGL context plus the full lake photographs.
 // Destroy the old browsing context after the landing transition, recreate on replay.
@@ -1494,7 +1581,7 @@ function ensureBench(){
       };
       requestAnimationFrame(check);
     };
-    next.src='moon-3cc7664f3/bench/fallback.html';
+    next.src='moon-a4cd247f6/bench/fallback.html';
     primary.after(next);
     timeout=setTimeout(retry,30000);
   }
@@ -1514,10 +1601,11 @@ function ensureBench(){
     }catch{backup()}
   };
   timeout=setTimeout(backup,25000);
-  primary.src='moon-3cc7664f3/bench/index.html'+(benchRetry?'?retry=1':'')
+  primary.src='moon-a4cd247f6/bench/index.html'+(benchRetry?'?retry=1':'')
 }
 function reset(){
   tailHold=null;pausedForScene=false;
+  departAt=null;approach=0;filmClock=0;lastIntroFrame=slowFrames=0;
   catUntil=0;held=null;lastBoard=-1;phase=-1;lastTicker=null;done=Array(8).fill(0);t=-1;
   $('notice').textContent='';modal.close();$('gift').close();
   art.set([draft]);silence();
@@ -1537,6 +1625,7 @@ addEventListener('online',recover);
 function startSolo(from=0){
   recover();
   reset();mode='solo';soloStart=from;soloAt=tick();t=from;
+  if(from>10&&from<13)departAt=10;
   stops.forEach((v,i)=>{done[i]=from>v?3:2});
   gesture()
 }
@@ -1566,24 +1655,30 @@ commit.onlostpointercapture=commit.onpointercancel=commit.onpointerup=()=>held=n
 commit.onkeydown=e=>{if(['Space','Enter'].includes(e.code))requestHold(e)};
 commit.onkeyup=()=>held=null;commit.oncontextmenu=e=>e.preventDefault();
 function prompts(){
-  const i=t>=5.45&&t<12.45?0:t>=73.82&&t<77.21?6:t>=140&&t<143?7:-1;
-  if(i!==lastBoard){held=null;lastBoard=i}
+  const boarding=t>=5.45&&t<13&&(departAt===null||t<departAt+1);
+  const i=boarding?0:t>=73.82&&t<77.21?6:t>=140&&t<143?7:-1;
+  if(i!==lastBoard){held=null;lastBoard=i;$('hold').style.opacity=''}
   if($('hold').hidden!==(i<0))$('hold').hidden=i<0;if(i<0)return;
   const width=i===0?1.2:i===6?.77:.63;
   const progress=held?Math.min(1,(tick()-held.start)/width):0;
   if(progress===1){held=null;complete(i)}
   const all=mask(i)===3;
+  if(i===0)opacity('hold',ease(5.45,5.84,t)*(departAt===null?1:1-ease(.48,1,t-departAt)));
   commit.style.setProperty('--charge',all?1:progress);
-  commit.disabled=all;
+  commit.disabled=all||(i===0&&departAt!==null);
   const title=all?(i===0?'两人已上船':i===6?'开始放映':'点火成功'):
     i===0?'长按 1.2 秒上船':i===6?'长按装上胶片':'按住，一起点火';
   const hint=t>=140?'点亮两座城，等流星划过湖面':i===6?(all?'放映机已就绪':'长按，打开放映机'):all?'同舟 · 两盏灯都亮了':mode==='live'?'两处灯火 · 同一片湖':'双人游玩 · 他也在船上';
   if(commit.firstElementChild.textContent!==title)commit.firstElementChild.textContent=title;
   if($('pairState').textContent!==hint)$('pairState').textContent=hint;
 }
+function tourPainted(){
+  try{return tourReady&&tour.contentWindow.lakePhotoReady&&tour.contentWindow.__mission().station>=0}
+  catch{return false}
+}
 function waitingForScene(){
-  if(t<13)return false;
-  if(t<73)return !tourReady||!tour.contentWindow?.lakePhotoReady||tour.contentWindow.__mission().station<0;
+  if(t<13&&(departAt===null||t<dawnAt()))return false;
+  if(t<73)return !tourPainted();
   return !healthy||loadingBench||bench.contentWindow?.__bench?.waitingPhoto;
 }
 function advance(now){
@@ -1591,7 +1686,11 @@ function advance(now){
   if(live>=0&&live<TOTAL&&mode!=='live'){
     mode='live';reset();wake()
   }
-  if(mode==='live'){t=Math.max(0,Math.min(TOTAL,live));return}
+  if(mode==='live'){
+    t=Math.max(0,Math.min(TOTAL,live));
+    if(t>=10&&t<13&&departAt===null)departAt=10;
+    return
+  }
   if(mode!=='solo')return;
   // Freeze previews only. A live performance always follows Beijing time above.
   if(waitingForScene()){
@@ -1633,6 +1732,7 @@ function opacity(id,v){$(id).style.opacity=Math.max(0,Math.min(1,v))}
 function change(next){
   phase=next;document.body.classList.toggle('play',phase>0);$('gate').inert=phase>0;
   $('stage').hidden=!phase;
+  $('stage').classList.toggle('touring',phase===1||phase===2);
   $('home').hidden=mode==='live'||!phase;$('help').hidden=phase>0;
   $('bar').classList.toggle('faint',phase>=3);
   $('prologue').hidden=phase!==1;
@@ -1641,11 +1741,46 @@ function change(next){
   $('credits').hidden=phase<3;
   $('hold').hidden=!phase;$('sceneWait').hidden=true;
   $('introText').textContent='你掌舵，他来提灯。走吧，去看烟花。';
+  if(phase!==1){
+    tour.style.opacity='';night.style.transform='';
+    opacity('dawn',0);
+    approach=0;
+  }
+  tour.classList.toggle('approaching',phase===1);
   tour.classList.remove('active');bench.classList.remove('active');
   balance();
   if(phase===4&&awake)awake.release().catch(()=>{})
 }
 let filmClock=0,showingCities=false;
+function opening(now){
+  // Count sustained slow frames, ignoring a one-off decode or a background tab.
+  // Lock the choice before drawing the first view so the camera cannot jump.
+  if(t<9.8&&slowFrames<8){
+    const dt=now-lastIntroFrame;
+    slowFrames=dt>38&&dt<500?slowFrames+1:0;
+    lastIntroFrame=now;
+  }
+  const aboard=departAt!==null,age=aboard?t-departAt:0;
+  const depart=aboard?ease(departAt,12.9,t):0;
+  const reveal=aboard&&t>=dawnAt()&&tourPainted()?ease(dawnAt(),12.98,t):0;
+  approach=aboard?1-reveal:0;
+  // Push the photo, the boat and its reflection together. Stop drawing the
+  // outgoing lake once only a trace remains beneath the incoming 3D scene.
+  if(reveal<(cacheArrival()?.08:.94)){
+    const glide=aboard&&cacheArrival()?ease(departAt,dawnAt()+.5,t):depart;
+    window.vista?.frame(now,t,glide);
+  }
+  night.style.transform=depart&&!still.matches?'scale('+(1+.18*depart)+')':'';
+  tour.style.opacity=reveal;
+  const intro=ease(0,.8,t);
+  const shade=(.65-.14*ease(4.8,5.95,t))*(1-ease(0,2.45,age));
+  opacity('shade',intro*shade*(1-reveal));
+  opacity('prologue',intro*(1-reveal));
+  opacity('first',ease(.25,.89,t)*(1-ease(2.03,2.55,t)));
+  opacity('sync',ease(2.42,2.98,t)*(1-ease(4.98,5.55,t)));
+  opacity('opening',ease(5.42,6.04,t)*(1-ease(.04,.88,age)));
+  opacity('dawn',4*reveal*(1-reveal));
+}
 function draw(now){
   requestAnimationFrame(draw);
   advance(now/1000);
@@ -1657,9 +1792,8 @@ function draw(now){
     showingCities=cities;
     document.body.classList.toggle('cities',cities);
   }
-  if(!phase)countdown();
-  if(t<14)window.vista?.frame(now,t);
-  if(phase===1||phase===2||(!phase&&lastTicker>0&&lastTicker<=25))ensureTour();
+  if(!phase){countdown();window.vista?.frame(now,t)}
+  if((phase===1&&t>=.81)||phase===2||(!phase&&lastTicker>0&&lastTicker<=25))ensureTour();
   if(t>=32&&t<73)preloadFilm();
   // Match the first rendered view, with a compositor-only drift while the
   // old WebGL context is released and the new one compiles its shaders.
@@ -1669,26 +1803,21 @@ function draw(now){
     releaseTour();ensureBench();
     if(mode==='solo'&&!healthy)pausedForScene=true;
   }
-  if(phase===1){
-    opacity('shade',t<5.5?.67+.3*Math.exp(-t):.55-Math.max(0,t-10)*.18);
-    opacity('first',Math.min(t*2.5,(2.5-t)*3));
-    opacity('sync',Math.min((t-2.45)*3,(5.52-t)*3));
-    opacity('opening',Math.min((t-5.5)*2,(12.5-t)*1.6));
-  }else if(phase>0){
-    const isTour=phase===2,pane=isTour?tour:bench;
-    let ready=healthy;
-    if(isTour){
-      try{ready=tourReady&&tour.contentWindow.__mission().station>=0}catch{ready=false}
+  if(phase===1)opening(now);
+  if(phase>0){
+    const isTour=phase<=2,pane=isTour?tour:bench;
+    const ready=phase===1?!waitingForScene():isTour?tourPainted():healthy;
+    if(phase>1){
+      pane.classList.toggle('active',ready);
+      opacity('shade',0)
     }
-    pane.classList.toggle('active',ready);
-    const quiet=ready||(!isTour&&t<74.4);
-    if($('sceneWait').hidden!==quiet)$('sceneWait').hidden=quiet;
     if(!ready&&filmClock===0)filmClock=now;
+    const quiet=ready||(isTour?now-filmClock<700:t<74.4);
+    if($('sceneWait').hidden!==quiet)$('sceneWait').hidden=quiet;
     if(!ready&&now-filmClock>9000&&mode==='solo'){
       note('网络较慢，可点「选段试看」重试或返回候场页。',5000);filmClock=now
     }
     if(ready)filmClock=0;
-    opacity('shade',0)
   }else filmClock=0;
   if(phase){
     const hide=t<233||now/1000<catUntil;
