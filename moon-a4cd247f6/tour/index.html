@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#09192b">
 <title>游西湖 · 湖上五站</title>
 <link rel="icon" href="data:,">
@@ -101,6 +102,21 @@ h1{font-size:clamp(32px,min(10.4vw,7.6vh),85px)}
   #route{display:none}
 }
 </style>
+
+<style id="lockCss">
+#lock{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:26px;background:#02060d radial-gradient(120% 90% at 50% 30%,#122a46 0%,#02060d 70%);color:#f4e3be;font-family:"Songti SC","STSong","Noto Serif SC",serif;transition:opacity .55s ease,visibility .55s}
+#lock.done{opacity:0;visibility:hidden;pointer-events:none}
+#lock form{width:min(520px,100%);text-align:center}
+#lock .lk-top{letter-spacing:.42em;font-size:13px;color:#e8c887;margin-bottom:28px}
+#lock h2{margin:0 0 14px;font-family:Ink,"KaiTi","STKaiti",serif;font-size:clamp(34px,6vw,52px);font-weight:400;letter-spacing:.08em;color:#f7e6bd}
+#lock p{margin:0 0 30px;font-size:15px;color:#c9bba1}
+#lock input{width:100%;padding:15px 18px;border:1px solid rgba(240,214,156,.45);border-radius:12px;background:rgba(5,12,24,.72);color:#f7e7c1;font-size:20px;text-align:center;letter-spacing:.18em;outline:none;font-family:inherit;box-sizing:border-box}
+#lock input:focus{border-color:#f0d69c;box-shadow:0 0 0 3px rgba(240,214,156,.15)}
+#lock button{margin-top:18px;padding:13px 34px;border-radius:999px;border:0;background:linear-gradient(#f5d9a3,#e0b464);color:#2b1c0a;font-size:17px;letter-spacing:.25em;font-family:inherit;cursor:pointer}
+#lock .lk-msg{min-height:22px;margin-top:16px;font-size:14px;color:#e7a89a}
+#lock.shake form{animation:lkShake .4s}
+@keyframes lkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
 </head>
 <body>
 <canvas id="lake" aria-label="跟随发光的手势，和同伴一起游西湖"></canvas>
@@ -135,5 +151,53 @@ h1{font-size:clamp(32px,min(10.4vw,7.6vh),85px)}
 <script src="water.js"></script>
 <script src="stage.js"></script>
 <script src="tour.js"></script>
+
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <form id="lockForm" autocomplete="off">
+    <div class="lk-top">游 西 湖 · 2 0 2 7</div>
+    <h2 id="lockTitle">先对一句暗号</h2>
+    <p>对上了，再一起去湖边。</p>
+    <input id="lockInput" type="text" placeholder="暗号" aria-label="暗号" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button type="submit">敲门</button>
+    <div class="lk-msg" id="lockMsg" role="status"></div>
+  </form>
+</div>
+<script>
+(() => {
+  var lock = document.getElementById('lock');
+  if (!lock) return;
+  var ok = false;
+  try { ok = sessionStorage.getItem('wl2027-pass') === '1'; } catch (e) {}
+  if (ok) { lock.remove(); return; }
+  var form = document.getElementById('lockForm');
+  var input = document.getElementById('lockInput');
+  var msg = document.getElementById('lockMsg');
+  var SECRET = '天才游戏少女';
+  var off = [];
+  ['night','gate','stage','bar','notice','mate','modal'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.inert = true; off.push(el); }
+  });
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(function () { input.focus(); }, 80);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.replace(/\s+/g, '');
+    if (v === SECRET) {
+      try { sessionStorage.setItem('wl2027-pass', '1'); } catch (err) {}
+      off.forEach(function (el) { el.inert = false; });
+      document.documentElement.style.overflow = '';
+      lock.classList.add('done');
+      setTimeout(function () { lock.remove(); }, 650);
+    } else {
+      msg.textContent = v ? '暗号不对，再想想。' : '要先输入暗号。';
+      lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
+      input.select();
+    }
+  });
+  input.addEventListener('input', function () { msg.textContent = ''; });
+  input.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+})();
+</script>
 </body>
 </html>
