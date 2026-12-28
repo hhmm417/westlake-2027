@@ -1320,24 +1320,12 @@ const tracks=[
   ['lake-fx.mp3',143,153,.91]
 ].map(([file,start,end,gain])=>({file,start,end,gain,retry:0}));
 // The final shot freezes at TOTAL. Keep time independently while choosing a gift.
-// Only the wordless 32 beats repeat. The tail file contains a matching overlap.
-const LOOP_IN=42.9,LOOP_OUT=LOOP_IN+32*60/115,UNVEIL=1.52,FADE=2.4;
-let ctx,voice,active,baseTime=0,tailHold=null,fadeAt=null,volume;
+// The tail file is the whole song from the chorus; it repeats from its start and
+// keeps playing after the gift draw (nothing fades to silence).
+let ctx,voice,active,baseTime=0,tailHold=null,volume;
 function tailMusic(now){
   if(t<TAIL_AT)return;
   if(t>=TOTAL&&tailHold===null)tailHold=now;
-  const gift=$('gift');
-  if(fadeAt===null&&t>=233&&gift.open&&['reveal','won'].includes(gift.dataset.phase)){
-    const flip=gift.dataset.phase==='reveal'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-    fadeAt=now+(flip?UNVEIL:0);
-    if(active===tracks[3]&&volume)fadePrize(now);
-  }
-}
-function fadePrize(now){
-  if(fadeAt===null)return;
-  const a=ctx.currentTime,remain=fadeAt+FADE-now;
-  volume.gain.setValueAtTime(tracks[3].gain*Math.min(1,Math.max(0,remain/FADE)),a+Math.max(0,fadeAt-now));
-  volume.gain.linearRampToValueAtTime(0,a+Math.max(0,remain));
 }
 function silence(){
   if(!voice)return;
@@ -1367,10 +1355,9 @@ function music(){
   const stalled=mode==='solo'&&(waitingForFilm()||stops.some((v,i)=>v===t&&mask(i)!==3));
   if(t<0||!target?.buffer||ctx.state!=='running'||stalled){silence();return}
   const loop=target===tracks[3],stamp=tick();
-  if(loop&&fadeAt!==null&&stamp>=fadeAt+FADE){silence();return}
   let off=t-target.start;
   if(loop&&tailHold!==null)off+=stamp-tailHold;
-  if(loop&&off>=LOOP_OUT)off=LOOP_IN+(off-LOOP_IN)%(LOOP_OUT-LOOP_IN);
+  if(loop&&off>=target.buffer.duration)off=off%target.buffer.duration;
   if(!loop&&off>=target.buffer.duration){silence();return}
   if(voice&&active===target&&(loop||Math.abs(ctx.currentTime-baseTime-off)<.42))return;
   silence();
@@ -1380,8 +1367,7 @@ function music(){
   source.onended=()=>{if(voice===source){voice=null;active=null}};
   volume=gain;
   if(loop){
-    source.loopStart=LOOP_IN;source.loopEnd=LOOP_OUT;
-    fadePrize(stamp);
+    source.loopStart=0;source.loopEnd=target.buffer.duration;
   }else if(target===tracks[2]&&TAIL_AT-t>.16){
     gain.gain.setValueAtTime(target.gain,ctx.currentTime+TAIL_AT-t-.15);
     gain.gain.linearRampToValueAtTime(0,ctx.currentTime+TAIL_AT-t);
@@ -1497,7 +1483,7 @@ function ensureBench(){
   primary.src='moon-aa60cdb8b/bench/index.html'
 }
 function reset(){
-  tailHold=fadeAt=null;
+  tailHold=null;
   catUntil=0;held=null;lastBoard=-1;phase=-1;lastTicker=null;done=Array(8).fill(0);t=-1;
   $('notice').textContent='';modal.close();$('gift').close();
   art.set([draft]);silence();
