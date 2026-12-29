@@ -49,7 +49,7 @@ main{background:linear-gradient(#02071463,#02112610 45%,#02081263),url("../asset
 </style>
 
 <style id="lockCss">
-#lock{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:26px;background:#02060d radial-gradient(120% 90% at 50% 30%,#122a46 0%,#02060d 70%);color:#f4e3be;font-family:"Songti SC","STSong","Noto Serif SC",serif;transition:opacity .55s ease,visibility .55s}
+#lock{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:26px;background:radial-gradient(120% 90% at 50% 30%,rgba(20,42,72,.92),rgba(2,6,14,1) 70%),#02060d;color:#f4e3be;font-family:"Songti SC","STSong","Noto Serif SC",serif;transition:opacity .55s ease,visibility .55s}
 #lock.done{opacity:0;visibility:hidden;pointer-events:none}
 #lock form{width:min(520px,100%);text-align:center}
 #lock .lk-top{letter-spacing:.42em;font-size:13px;color:#e8c887;margin-bottom:28px}
@@ -4316,40 +4316,68 @@ three/build/three.module.js:
 </div>
 <script>
 (() => {
-  var lock = document.getElementById('lock');
-  if (!lock) return;
-  var ok = false;
-  try { ok = sessionStorage.getItem('wl2027-pass') === '1'; } catch (e) {}
-  if (ok) { lock.remove(); return; }
-  var form = document.getElementById('lockForm');
-  var input = document.getElementById('lockInput');
-  var msg = document.getElementById('lockMsg');
-  var SECRET = '天才游戏少女';
-  var off = [];
-  ['night','gate','stage','bar','notice','mate','modal'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) { el.inert = true; off.push(el); }
-  });
-  document.documentElement.style.overflow = 'hidden';
-  setTimeout(function () { input.focus(); }, 80);
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = input.value.replace(/\s+/g, '');
-    if (v === SECRET) {
-      try { sessionStorage.setItem('wl2027-pass', '1'); } catch (err) {}
-      off.forEach(function (el) { el.inert = false; });
-      document.documentElement.style.overflow = '';
-      lock.classList.add('done');
-      setTimeout(function () { lock.remove(); }, 650);
-    } else {
-      msg.textContent = v ? '暗号不对，再想想。' : '要先输入暗号。';
-      lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
-      input.select();
+  'use strict';
+  const lock=document.getElementById('lock');
+  const form=document.getElementById('lockForm'),input=document.getElementById('lockInput');
+  const msg=document.getElementById('lockMsg'),button=form.querySelector('button');
+  const config={"salt":"JmObHiI8V4HKVpwHJTuq6A==","rounds":600000,"check":"jLG1g3Ss41E1s1O/ZsTDDgM3YaGwWnYKB32CRYJNAwCVtjhNf7MzHoU="};
+  const cache='westlake-pass-'+config.salt;
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const decrypt=(key,data)=>crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
+  const off=[...document.body.children].filter(el=>el!==lock&&!el.inert&&!el.matches('script,style'));
+  for(const el of off)el.inert=true;
+  function enter(open,immediate=false){
+    // A child document shares only the unlocked state, never the typed phrase.
+    window.westlakeDoor={open};
+    for(const el of off)el.inert=false;
+    input.value='';
+    if(immediate){lock.remove();return}
+    lock.classList.add('done');
+    setTimeout(()=>lock.remove(),550);
+  }
+  try{
+    if(parent!==window&&parent.location.origin===location.origin&&parent.westlakeDoor){
+      enter(null,true);return;
     }
+  }catch{}
+  if(!window.crypto?.subtle){
+    msg.textContent='请在浏览器中用 HTTPS 打开链接。';return;
+  }
+  async function unlock(raw){
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    await decrypt(key,bytes(config.check));
+    try{sessionStorage.setItem(cache,btoa(String.fromCharCode(...raw)))}catch{}
+    enter(data=>decrypt(key,data));
+  }
+  function wrong(text){
+    msg.textContent=text;
+    lock.classList.remove('shake');void lock.offsetWidth;lock.classList.add('shake');
+    input.select();
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const phrase=input.value.replace(/\s+/g,'');
+    if(button.disabled||lock.classList.contains('done'))return;
+    if(!phrase){wrong('要先输入暗号。');return}
+    button.disabled=true;msg.textContent='正在对暗号…';
+    try{
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(phrase),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:config.rounds,salt:bytes(config.salt)},base,256);
+      await unlock(new Uint8Array(bits));
+    }catch{wrong('暗号不对，再想想。')}
+    finally{button.disabled=false}
   });
-  input.addEventListener('input', function () { msg.textContent = ''; });
-  input.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  input.oninput=()=>msg.textContent='';
+  async function resume(){
+    try{
+      const saved=sessionStorage.getItem(cache);
+      if(saved){await unlock(bytes(saved));return}
+    }catch{}
+    if(!lock.classList.contains('done'))input.focus();
+  }
+  resume();
 })();
+
 </script>
 </body>
 </html>
