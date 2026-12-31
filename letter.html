@@ -114,6 +114,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5}
 .postMark text{font:9px Georgia,var(--font);fill:#ad422d;stroke:none;letter-spacing:1px}
 #postStatus{min-height:35vh;display:grid;place-content:center;line-height:2;letter-spacing:.13em;gap:12px}
 #postReader #postRetry{color:#912d21;border:1px solid #b97752}
+#postReader #postDirect{font-size:15px;display:inline-flex;justify-content:center;color:#792712;background:none;text-decoration:underline;border:none;height:42px}
 #postPages{margin-top:2.2cqw}
 #postPages img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
 #postPages img+img{margin-top:1.3cqw;box-shadow:0 -1px 0 #855a3d2e}
@@ -201,8 +202,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5}
             </g>
           </svg>
         </div>
-        <div id="postStatus" role="status"><span>正在展开信纸…</span><button id="postRetry" hidden>重新取信</button></div>
         <div id="postPages"></div>
+        <div id="postStatus" role="status"><span>正在展开信纸…</span><button id="postRetry" hidden>重新取信</button></div>
         <div class="postEnd" aria-hidden="true"><i></i><svg viewBox="0 0 34 34"><use href="#pawSeal"/></svg><i></i></div>
       </article>
       <button id="postFold">回到西湖</button>
